@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Валерия: три варианта дизайна</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#f3eee7;--ink:#2a1d17;--mute:#7d6c5f;--line:rgba(42,29,23,.15);--wine:#6b1626}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif}
+.w{max-width:1320px;margin:0 auto;padding:clamp(28px,5vw,72px) clamp(18px,4vw,56px)}
+h1{font:400 clamp(34px,5vw,64px)/1.05 Georgia,'Times New Roman',serif;margin:0 0 14px;letter-spacing:-.01em}
+.lead{color:var(--mute);max-width:52ch;margin:0 0 clamp(30px,4vw,56px)}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+a.c{display:flex;flex-direction:column;text-decoration:none;color:inherit;border:1px solid var(--line);background:#fff8;transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s}
+a.c:hover{transform:translateY(-4px);box-shadow:0 20px 40px -26px rgba(42,29,23,.45)}
+a.c:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.c img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--line)}
+.c .t{padding:20px 22px 24px;display:grid;gap:8px}
+.c small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--wine)}
+.c b{font:400 26px/1.15 Georgia,serif}
+.c p{margin:0;color:var(--mute);font-size:15.5px}
+.c .go{margin-top:6px;font-size:14px;font-weight:600}
+.note{margin-top:clamp(30px,4vw,48px);color:var(--mute);font-size:14.5px;max-width:70ch}
+@media(max-width:900px){.g{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body><div class="w">
+<h1>Валерия: три варианта дизайна</h1>
+<p class="lead">Одинаковые тексты и разделы по ТЗ, разный характер. Каждый вариант работает на телефоне и компьютере, языки переключаются кнопками EN / RU.</p>
+<div class="g">
+ <a class="c" href="../"><img src="v1.jpg" alt="Вариант 1, первый экран" loading="lazy"><span class="t"><small>Вариант 1</small><b>Бордовый шёлк</b><p>Тёмный бордовый первый экран с живым шёлком, крупный антиквенный шрифт, сцены с прокруткой.</p><span class="go">Открыть →</span></span></a>
+ <a class="c" href="../variant-2/"><img src="v2.jpg" alt="Вариант 2, первый экран" loading="lazy"><span class="t"><small>Вариант 2</small><b>Журнальный, светлый</b><p>Кремовая бумага, строгая журнальная сетка, нумерованные главы, вкладки с форматами работы.</p><span class="go">Открыть →</span></span></a>
+ <a class="c" href="../variant-3/"><img src="v3.jpg" alt="Вариант 3, первый экран" loading="lazy"><span class="t"><small>Вариант 3</small><b>Графит и тишина</b><p>Тёмный графит, боковая панель с главами, результаты в горизонтальной ленте, современный гротеск.</p><span class="go">Открыть →</span></span></a>
+</div>
+<p class="note">Фото, юридические тексты и подключение формы добавляются одинаково в любой вариант.</p>
+</div></body></html>
