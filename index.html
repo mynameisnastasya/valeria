@@ -6,6 +6,10 @@
 <title>Valeria career coach</title>
 <meta name="claude:search" content="A bilingual English and Russian landing page for a career coach and consultant who works with women on confidence, leadership and career growth. Visitors read who it is for, watch a scroll scene that turns each starting point into a result, browse individual, group and digital formats, read the coach's background and send a consultation request. Premium editorial design with a live burgundy silk animation, huge serif type, smooth scrolling and pinned scroll scenes; a personal brand website or coaching landing page.">
 <meta name="description" content="Valeria, career coach and consultant in Paris. Individual coaching, career consulting and small group programs for women: job search, promotion, leadership and confidence.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Valeria, Career Coach &amp; Consultant">
+<meta property="og:description" content="Helping women build confidence, advance their careers and turn ambitions into meaningful results. Paris and online.">
+<meta name="theme-color" content="#3d0d18">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -107,7 +111,12 @@ button,input,textarea{font:inherit;color:inherit}
 .role{font-family:var(--serif);font-size:clamp(26px,2.6vw,40px);line-height:1.05;margin:0;max-width:14ch}
 .role i{color:var(--blush)}
 .hmeta{font-size:14px;max-width:30ch;margin:0;color:rgba(243,235,225,.78);text-align:right}
-.name{font-size:clamp(104px,21.5vw,360px);line-height:.8;letter-spacing:-.055em;margin:auto 0 0 -.05em;white-space:nowrap;font-weight:500}
+.h-mid{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.name{font-size:clamp(104px,19.5vw,330px);line-height:.8;letter-spacing:-.055em;margin:0 0 0 -.05em;white-space:nowrap;font-weight:500}
+:lang(ru) .name{font-size:clamp(96px,17.5vw,300px)}
+.hph{flex:none;width:clamp(180px,19vw,320px);aspect-ratio:3/4;margin:0 0 6px;border-radius:999px 999px 0 0;overflow:hidden;position:relative;background:linear-gradient(180deg,rgba(243,235,225,.12),rgba(243,235,225,.03));box-shadow:inset 0 0 0 1px rgba(243,235,225,.3);display:flex;align-items:center;justify-content:center;text-align:center}
+.hph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hph span{font-size:13px;line-height:1.4;max-width:16ch;color:rgba(243,235,225,.75)}
 .cm{display:inline-block;overflow:hidden;padding:0 .02em .14em;margin-bottom:-.14em;vertical-align:top}
 .cm span{display:inline-block}
 .h-bot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) auto;gap:24px 48px;align-items:end;border-top:1px solid rgba(243,235,225,.28);padding-top:24px}
@@ -193,6 +202,8 @@ button,input,textarea{font:inherit;color:inherit}
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,30%);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-width:thin;outline-offset:6px}
 .cov{scroll-snap-align:start;aspect-ratio:3/4;padding:22px;box-shadow:inset 0 0 0 1px rgba(243,235,225,.14);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform .6s var(--ease)}
 .cov:hover{transform:translateY(-6px)}
+.cov .cimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.cov>*{position:relative}
 .cov small{font-size:13px;font-weight:700;opacity:.8}
 .cov b{font-family:var(--serif);font-weight:500;font-size:clamp(28px,2.6vw,38px);line-height:1.02;position:relative}
 .cov span{font-size:13px;opacity:.75}
@@ -245,6 +256,7 @@ button,input,textarea{font:inherit;color:inherit}
 .st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px;margin-top:clamp(32px,5vw,56px)}
 .tm{border-top:2px solid var(--ink);padding-top:22px}
 .tm blockquote{margin:0 0 16px;font-family:var(--serif);font-size:26px;line-height:1.25}
+.who-s{display:flex;align-items:center;gap:12px}.who-s img{width:48px;height:48px;border-radius:50%;object-fit:cover}
 .tm .res{font-size:14px;color:var(--wine);font-weight:600}
 
 /* contact */
@@ -315,6 +327,8 @@ dialog p{color:var(--mute)}
  .hd{gap:12px}
  .name{font-size:31vw;letter-spacing:-.06em}
  :lang(ru) .name{font-size:25vw}
+ .h-mid{flex-direction:column-reverse;align-items:stretch;gap:18px}
+ .hph{width:44vw;align-self:flex-end;margin:0}
  #heroIn{padding-top:100px}
  .role{font-size:28px}
  .h-bot{grid-template-columns:minmax(0,1fr)}
@@ -376,7 +390,7 @@ dialog p{color:var(--mute)}
    - Booking: put a booking link (Calendly etc.) in CONFIG.bookingUrl.
    ===================================================================== */
 const CONFIG = {
-  photos: { about: '', certs: ['', '', '', ''] },
+  photos: { hero: '', about: '', certs: ['', '', '', ''] },
   products: 'soon',
   bookingUrl: '',
   email: 'email@example.com',
@@ -396,7 +410,7 @@ en: {
   hero: {
     name: 'Valeria', role: ['Career Coach', 'Consultant'],
     lead: 'Helping women build confidence, advance their careers and turn ambitions into meaningful results.',
-    more: 'How I work', scroll: 'Scroll',
+    more: 'How I work', scroll: 'Scroll', photo: 'Place for Valeria’s professional photo',
     meta: 'Paris and online. More than five years in international tech. Coaching, CBT-informed practice and career consulting.'
   },
   pillars: ['Women’s Leadership', 'Career Development', 'Psychology & Personal Growth', 'Confidence & Self-Realisation'],
@@ -424,7 +438,7 @@ en: {
       ['job searching', 'a new career', 'You have a job, and a career strategy behind it.'],
       ['idea', 'action', 'Your project has a concrete plan with first steps and dates.'],
       ['employee', 'leader', 'You are ready for promotion and know how you want to lead.'],
-      ['fear', 'freedom', 'Inner barriers no longer decide what you try.']
+      ['fear', 'action', 'You handle inner barriers and keep moving towards results.']
     ]
   },
   work: {
@@ -437,7 +451,7 @@ en: {
           l: ['Personal and professional goals', 'Self-doubt and fear of failure', 'Limiting beliefs and inner barriers', 'Difficult decisions', 'Professional and personal conflicts', 'Fear of being visible and voicing your ambitions', 'A career change or the launch of a project', 'Habits and an action plan that last'],
           note: 'Coming later: professional image and self-presentation for women in leadership roles.' },
         { t: 'Career consulting', d: 'Practical work on concrete career tasks, based on how the international job market actually hires.', h: 'Services', two: true,
-          l: ['Job-search strategy', 'Review of your experience and skills', 'Choosing career directions', 'CV and cover letter', 'LinkedIn profile', 'Interview preparation', 'Mock interviews', 'Difficult questions from recruiters', 'Salary negotiation', 'Promotion strategy', 'Self-presentation and personal brand', 'Networking strategy', 'Moving to a new industry or country', 'Applications for study programmes, grants and scholarships'] }
+          l: ['Job-search strategy', 'Review of your experience and skills', 'Choosing career directions', 'CV and cover letter', 'LinkedIn profile', 'Interview preparation', 'Mock interviews', 'Difficult questions from recruiters', 'Salary negotiation', 'Promotion strategy', 'Self-presentation and personal branding', 'Networking strategy', 'Moving to a new industry or the international job market', 'Applications for study programmes, grants and scholarships'] }
       ]
     },
     grp: {
@@ -451,8 +465,8 @@ en: {
     dig: {
       label: 'Digital products', title: 'Guides and courses', soon: 'In preparation', waitBtn: 'Tell me when they are out', buyBtn: 'Buy', prev: 'Previous', next: 'Next',
       lead: 'Self-study materials for the time between sessions, or for when you want to start on your own.',
-      plan: ['Job-search guide', 'Workbook for clarity', 'CV and LinkedIn templates', 'Interview mini-course', 'Webinar recordings', 'Confidence practices'],
-      items: []  /* e.g. { type:'Guide', t:'Job search guide', d:'…', price:'€19', url:'https://…' } */
+      plan: ['Practical guides', 'Workbooks and exercises', 'CV and LinkedIn templates', 'Mini-courses', 'Webinar recordings', 'Job-search guides', 'Confidence and self-realisation', 'Career development how-tos'],
+      items: []  /* e.g. { type:'Guide', t:'Job search guide', d:'…', price:'€19', url:'https://…', img:'cover.jpg' } */
     }
   },
   about: {
@@ -475,7 +489,7 @@ en: {
   },
   stories: {
     title: 'Client stories',
-    items: []  /* e.g. { name:'Anna', role:'Product manager, Berlin', text:'…', result:'Promoted to team lead' } */
+    items: []  /* e.g. { name:'Anna', role:'Product manager, Berlin', text:'…', result:'Promoted to team lead', photo:'anna.jpg' } */
   },
   contact: {
     title: 'Let’s talk about your next step',
@@ -500,7 +514,7 @@ ru: {
   hero: {
     name: 'Валерия', role: ['Карьерный консультант', 'коуч'],
     lead: 'Помогаю женщинам определиться с целями, преодолеть внутренние барьеры и построить профессиональную жизнь, в которой есть уверенность, свобода и финансовая независимость.',
-    more: 'Как я работаю', scroll: 'Листайте',
+    more: 'Как я работаю', scroll: 'Листайте', photo: 'Место для профессионального фото Валерии',
     meta: 'Париж и онлайн. Более пяти лет в международной технологической индустрии. Коучинг, практика с элементами КПТ и карьерное консультирование.'
   },
   pillars: ['Женское лидерство', 'Карьерное развитие', 'Психология и личностный рост', 'Уверенность и самореализация'],
@@ -527,7 +541,7 @@ ru: {
       ['поиска работы', 'новой карьере', 'У вас есть работа и карьерная стратегия.'],
       ['идеи', 'действию', 'У проекта есть конкретный план, первые шаги и сроки.'],
       ['сотрудника', 'лидеру', 'Вы готовы к повышению и понимаете, каким руководителем хотите быть.'],
-      ['страха', 'свободе', 'Внутренние барьеры больше не решают за вас.']
+      ['страха', 'действию', 'Вы справляетесь с внутренними барьерами и двигаетесь к результату.']
     ]
   },
   work: {
@@ -540,7 +554,7 @@ ru: {
           l: ['Личные и профессиональные цели', 'Неуверенность и страх неудачи', 'Ограничивающие убеждения и внутренние барьеры', 'Сложные решения', 'Профессиональные и личные конфликты', 'Страх проявляться и заявлять о своих амбициях', 'Смена карьеры или запуск проекта', 'Устойчивые привычки и план действий'],
           note: 'Позже: профессиональный образ и самопрезентация для женщин-руководителей.' },
         { t: 'Карьерное консультирование', d: 'Практическая работа с конкретными задачами с учётом того, как на самом деле нанимают на международном рынке.', h: 'Услуги', two: true,
-          l: ['Стратегия поиска работы', 'Анализ опыта и компетенций', 'Выбор карьерных направлений', 'CV и Cover Letter', 'Профиль LinkedIn', 'Подготовка к собеседованиям', 'Тренировочные собеседования', 'Сложные вопросы рекрутеров', 'Переговоры о зарплате', 'Стратегия повышения', 'Самопрезентация и личный бренд', 'Стратегия нетворкинга', 'Переход в новую индустрию или страну', 'Поступление, гранты и стипендии'] }
+          l: ['Стратегия поиска работы', 'Анализ опыта и компетенций', 'Выбор карьерных направлений', 'CV и Cover Letter', 'Профиль LinkedIn', 'Подготовка к собеседованиям', 'Тренировочные собеседования', 'Сложные вопросы рекрутеров', 'Переговоры о зарплате', 'Стратегия повышения', 'Самопрезентация и личный бренд', 'Стратегия нетворкинга', 'Переход в новую индустрию или на международный рынок труда', 'Поступление, гранты и стипендии'] }
       ]
     },
     grp: {
@@ -554,7 +568,7 @@ ru: {
     dig: {
       label: 'Цифровые продукты', title: 'Гайды и курсы', soon: 'Готовятся', waitBtn: 'Сообщить, когда выйдут', buyBtn: 'Купить', prev: 'Назад', next: 'Вперёд',
       lead: 'Материалы для самостоятельной работы: между встречами или если хочется начать самой.',
-      plan: ['Гайд по поиску работы', 'Рабочая тетрадь для ясности', 'Шаблоны CV и LinkedIn', 'Мини-курс по собеседованиям', 'Записи вебинаров', 'Практики уверенности'],
+      plan: ['Практические гайды', 'Рабочие тетради и упражнения', 'Шаблоны CV и LinkedIn', 'Мини-курсы', 'Записи вебинаров', 'Гайды по поиску работы', 'Уверенность и самореализация', 'Инструкции по карьерному развитию'],
       items: []
     }
   },
@@ -631,8 +645,9 @@ function render() {
 
   const h = t.hero;
   $('#heroIn').innerHTML = `
-   <div class="h-top"><p class="role hr">${esc(h.role[0])} <i>&amp;</i> ${esc(h.role[1])}</p><p class="hmeta hr">${esc(h.meta)}</p></div>
-   <h1 class="name" aria-label="${esc(h.name)}"><span aria-hidden="true">${chars(h.name)}</span></h1>
+   <div class="h-top"><p class="role hr">${esc(h.role[0])} <i>${S.lang === 'ru' ? 'и' : '&amp;'}</i> ${esc(h.role[1])}</p><p class="hmeta hr">${esc(h.meta)}</p></div>
+   <div class="h-mid"><h1 class="name" aria-label="${esc(h.name)}"><span aria-hidden="true">${chars(h.name)}</span></h1>
+    <figure class="hph hr">${CONFIG.photos.hero ? `<img src="${esc(CONFIG.photos.hero)}" alt="${esc(h.name)}, ${esc(h.role[0])}">` : `<span>${esc(h.photo)}</span>`}</figure></div>
    <div class="h-bot hr"><p class="hlead">${esc(h.lead)}</p>
     <div class="hcta"><a class="btn light mag" href="${book()}" data-cur="${esc(t.cur.book)}">${roll(t.cta)}</a><a class="tl" href="#work">${roll(h.more)}</a></div>
     <a class="scrl" href="#for">${esc(h.scroll)}</a></div>`;
@@ -659,7 +674,7 @@ function render() {
   const ul = (l, two) => `<ul class="ul${two ? ' two' : ''}">${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   const live = CONFIG.products === 'live' && dg.items.length;
   const covers = live
-    ? dg.items.map((p, i) => `<article class="cov k${i % 6}"><small>${esc(p.type)}</small><b>${esc(p.t)}</b><div><span>${esc(p.d)}</span><div class="pf"><span class="price">${esc(p.price)}</span><a class="btn sm light" href="${esc(p.url || '#contact')}">${roll(dg.buyBtn)}</a></div></div></article>`).join('')
+    ? dg.items.map((p, i) => `<article class="cov k${i % 6}">${p.img ? `<img class="cimg" src="${esc(p.img)}" alt="">` : ''}<small>${esc(p.type)}</small><b>${esc(p.t)}</b><div><span>${esc(p.d)}</span><div class="pf"><span class="price">${esc(p.price)}</span><a class="btn sm light" href="${esc(p.url || '#contact')}">${roll(dg.buyBtn)}</a></div></div></article>`).join('')
     : dg.plan.map((p, i) => `<article class="cov k${i % 6}"><small>${esc(dg.soon)}</small><b>${esc(p)}</b><span>${esc(t.hero.name)}</span></article>`).join('');
   const dig = CONFIG.products === 'hidden' ? '' : `<article class="fm" data-bg="#f3ebe1" data-ink="#21140e" data-mute="#6b574a" data-line="rgba(33,20,14,.16)">
      <div class="fm-l"><span class="lab">${esc(dg.label)}</span><h3 class="sp">${esc(dg.title)}</h3><p>${esc(dg.lead)}</p>${live ? '' : `<a class="btn ghost sm" href="#contact">${roll(dg.waitBtn)}</a>`}</div>
@@ -691,12 +706,12 @@ function render() {
   const st = t.stories, sec = $('#stories');
   sec.hidden = !hasStories;
   sec.innerHTML = !hasStories ? '' : `<div class="wrap"><h2 class="sp">${esc(st.title)}</h2>
-   <div class="st-grid">${st.items.map(s => `<article class="tm"><blockquote>${esc(s.text)}</blockquote>${s.result ? `<p class="res">${esc(s.result)}</p>` : ''}<p><b>${esc(s.name)}</b>, ${esc(s.role)}</p></article>`).join('')}</div></div>`;
+   <div class="st-grid">${st.items.map(s => `<article class="tm"><blockquote>${esc(s.text)}</blockquote>${s.result ? `<p class="res">${esc(s.result)}</p>` : ''}<p class="who-s">${s.photo ? `<img src="${esc(s.photo)}" alt="">` : ''}<span><b>${esc(s.name)}</b>, ${esc(s.role)}</span></p></article>`).join('')}</div></div>`;
 
   const c = t.contact;
   $('#contact').innerHTML = `<div class="wrap"><h2 class="sp">${esc(c.title)}</h2>
    <div class="ct"><div><p class="lead">${esc(c.lead)}</p>
-    ${CONFIG.bookingUrl ? `<a class="btn light mag" href="${esc(CONFIG.bookingUrl)}">${roll(t.cta)}</a>` : ''}
+    <a class="btn light mag" href="${CONFIG.bookingUrl ? esc(CONFIG.bookingUrl) : '#form'}" data-cur="${esc(t.cur.book)}">${roll(t.cta)}</a>
     <div class="soc">${CONFIG.socials.map(s => `<a href="${esc(s.u)}">${esc(s.n)}</a>`).join('')}<span>${esc(CONFIG.email)}</span></div></div>
    <form id="form" novalidate>
     <div class="fld"><label for="fName">${esc(c.name)}</label><input id="fName" name="name" autocomplete="name" required></div>
@@ -957,7 +972,7 @@ document.addEventListener('click', e => {
   if (a) {
     const id = a.getAttribute('href');
     const el = id === '#top' ? document.body : (id.length > 1 ? document.getElementById(id.slice(1)) : null);
-    if (el) { e.preventDefault(); if (document.body.classList.contains('menu-open')) menu(false); go(el); }
+    if (el) { e.preventDefault(); if (document.body.classList.contains('menu-open')) menu(false); go(el); if (id === '#form') setTimeout(() => $('#fName').focus({ preventScroll: true }), lenis ? 1400 : 400); }
     return;
   }
   const lb = e.target.closest('[data-legal]');
