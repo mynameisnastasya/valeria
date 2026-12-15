@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valeria career coach</title>
+<meta name="claude:search" content="A bilingual English and Russian landing page for a career coach and consultant who works with women on confidence, leadership and career growth. Visitors read who it is for, watch a scroll scene that turns each starting point into a result, browse individual, group and digital formats, read the coach's background and send a consultation request. Premium editorial design with a live burgundy silk animation, huge serif type, smooth scrolling and pinned scroll scenes; a personal brand website or coaching landing page.">
+<meta name="description" content="Valeria, career coach and consultant in Paris. Individual coaching, career consulting and small group programs for women: job search, promotion, leadership and confidence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--cream:#f3ebe1;--linen:#e6d8c6;--sand:#d8c4ae;--taupe:#8f7a6b;--wine:#6b1b2b;--wine2:#3d0d18;--choc:#21140e;--blush:#e7b6bd;
+--ink:#21140e;--mute:#6b574a;--line:rgba(33,20,14,.16);
+--serif:"Cormorant","Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--ease:cubic-bezier(.19,1,.22,1);--g:max(5vw,18px,env(safe-area-inset-left,0px))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;background:var(--cream);color:var(--ink);font:16.5px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:.98;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(44px,6.4vw,104px)}
+p{margin:0 0 1em}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.band{padding-inline:var(--g)}
+.wrap{max-width:1320px;margin-inline:auto}
+.lead{font-size:clamp(17px,1.35vw,20px);color:var(--mute);max-width:40ch}
+.lab{display:block;font-size:14px;font-weight:600;color:var(--wine);margin-bottom:18px}
+
+/* buttons with rolling label */
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;border:1px solid var(--wine);background:var(--wine);color:var(--cream);font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;border-radius:0}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--choc);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease)}
+.btn:hover::before{transform:scaleY(1)}
+.btn:hover{border-color:var(--choc)}
+.roll{display:block;overflow:hidden;height:1.6em;line-height:1.6em}
+.roll span{display:block;transition:transform .6s var(--ease)}
+.roll span::after{content:attr(data-t);display:block}
+.btn:hover .roll span,.tl:hover .roll span{transform:translateY(-1.6em)}
+.btn.light{background:var(--cream);color:var(--wine);border-color:var(--cream)}
+.btn.light::before{background:var(--blush)}.btn.light:hover{border-color:var(--blush)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.ghost::before{background:currentColor;opacity:.12}
+.btn.sm{min-height:44px;padding:0 22px;font-size:14px}
+.tl{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid currentColor}
+
+/* preloader */
+#pre{position:fixed;inset:0;z-index:100;background:var(--wine2);color:var(--cream);display:grid;place-items:center;animation:preOut .4s 4s forwards}
+#pre .pn{font-family:var(--serif);font-size:clamp(56px,10vw,140px);line-height:1;overflow:hidden;padding-bottom:.1em}
+#pre .pn span{display:inline-block}
+#pre .pl{position:absolute;left:var(--g);right:var(--g);bottom:44px;height:1px;background:rgba(243,235,225,.18)}
+#pre .pl i{position:absolute;inset:0;background:var(--blush);transform:scaleX(0);transform-origin:left}
+@keyframes preOut{to{opacity:0;visibility:hidden}}
+.nomo #pre{display:none}
+
+/* header */
+#hdr{--fg:var(--cream);--hb:transparent;--pb:var(--wine2);position:fixed;top:0;left:0;right:0;z-index:60;background:var(--hb);color:var(--fg);transition:transform .6s var(--ease),background-color .4s,color .4s,border-color .4s;border-bottom:1px solid transparent}
+#hdr.solid{--fg:var(--ink);--hb:rgba(243,235,225,.94);--pb:var(--cream);border-color:var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#hdr.hide{transform:translateY(-101%)}
+.menu-open #hdr{--fg:var(--cream);--hb:transparent;--pb:var(--wine2);border-color:transparent;transform:none}
+.hd{display:flex;align-items:center;gap:22px;height:72px;max-width:1440px;margin-inline:auto;padding-inline:var(--g)}
+.logo{font-family:var(--serif);font-size:30px;font-weight:600;text-decoration:none;margin-right:auto;letter-spacing:-.01em}
+#nav{display:flex;gap:clamp(16px,2vw,30px)}
+#nav a{position:relative;white-space:nowrap;text-decoration:none;font-size:15px;font-weight:500;padding-block:6px}
+#nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+#nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.lang{display:flex;border:1px solid currentColor}
+.lang button{border:0;background:transparent;min-width:44px;height:38px;font-weight:700;font-size:13px;cursor:pointer;color:inherit}
+.lang button[aria-pressed=true]{background:var(--fg);color:var(--pb)}
+#hdrCta{min-height:44px;padding:0 22px;font-size:14px}
+#hdr:not(.solid) #hdrCta{background:var(--cream);color:var(--wine);border-color:var(--cream)}
+#menuBtn{display:none;width:46px;height:46px;border:1px solid currentColor;background:transparent;cursor:pointer;place-items:center;color:inherit}
+#menuBtn span,#menuBtn span::before{display:block;width:20px;height:1.5px;background:currentColor;position:relative;transition:transform .5s var(--ease)}
+#menuBtn span::before{content:"";position:absolute;top:7px}
+.menu-open #menuBtn span{transform:translateY(-3.5px) rotate(45deg)}
+.menu-open #menuBtn span::before{transform:translateY(-7px) rotate(-90deg)}
+#menu{position:fixed;inset:0;z-index:55;background:var(--wine2);color:var(--cream);padding:110px var(--g) 36px;display:flex;flex-direction:column;justify-content:space-between;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .8s var(--ease),visibility 0s .8s}
+.menu-open #menu{visibility:visible;clip-path:inset(0);transition:clip-path .8s var(--ease)}
+#mnav{display:grid}
+#mnav a{font-family:var(--serif);font-size:clamp(40px,10vw,72px);line-height:1.1;text-decoration:none;padding-block:4px;border-bottom:1px solid rgba(243,235,225,.15);overflow:hidden}
+#mnav a span{display:block}
+.mf .btn{flex:1 0 100%;margin-bottom:12px}
+.mf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;font-size:14px;color:rgba(243,235,225,.7)}
+
+/* cursor */
+#cur{position:fixed;left:0;top:0;z-index:95;pointer-events:none;opacity:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--wine);display:none;place-items:center;transition:width .4s var(--ease),height .4s var(--ease),margin .4s var(--ease),background-color .3s}
+#cur b{font-size:12px;font-weight:700;color:var(--cream);opacity:0;transition:opacity .2s;text-align:center;line-height:1.1}
+#cur.big{width:84px;height:84px;margin:-42px 0 0 -42px}
+#cur.big b{opacity:1}
+#cur.lt{background:var(--blush)}#cur.lt b{color:var(--wine2)}
+.has-cur #cur{display:grid}
+.has-cur #cur.on{opacity:1}
+
+/* hero */
+#top{position:relative;min-height:100svh;color:var(--cream);background:var(--wine2);overflow:hidden;display:flex}
+#silk{position:absolute;inset:0;width:100%;height:100%;display:block;transform-origin:50% 60%}
+#top::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(33,10,16,.38) 0%,rgba(33,10,16,0) 30%,rgba(33,10,16,0) 55%,rgba(33,10,16,.55) 100%);pointer-events:none}
+#heroIn{position:relative;z-index:2;width:100%;max-width:1440px;margin-inline:auto;padding:118px var(--g) 34px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.h-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.role{font-family:var(--serif);font-size:clamp(26px,2.6vw,40px);line-height:1.05;margin:0;max-width:14ch}
+.role i{color:var(--blush)}
+.hmeta{font-size:14px;max-width:30ch;margin:0;color:rgba(243,235,225,.78);text-align:right}
+.name{font-size:clamp(104px,21.5vw,360px);line-height:.8;letter-spacing:-.055em;margin:auto 0 0 -.05em;white-space:nowrap;font-weight:500}
+.cm{display:inline-block;overflow:hidden;padding:0 .02em .14em;margin-bottom:-.14em;vertical-align:top}
+.cm span{display:inline-block}
+.h-bot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) auto;gap:24px 48px;align-items:end;border-top:1px solid rgba(243,235,225,.28);padding-top:24px}
+.hlead{font-size:clamp(17px,1.4vw,20px);line-height:1.5;margin:0;max-width:36ch}
+.hcta{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+.scrl{font-size:13px;font-weight:600;text-decoration:none;display:flex;align-items:center;gap:12px;min-height:44px;writing-mode:vertical-rl;transform:rotate(180deg);padding-inline:6px}
+.scrl::before{content:"";width:1px;height:46px;background:currentColor;animation:drip 2.2s var(--ease) infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:bottom}45%{transform:scaleY(1);transform-origin:bottom}55%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(0);transform-origin:top}}
+
+/* marquee */
+.mq{background:var(--cream);color:var(--wine);overflow:hidden;border-bottom:1px solid var(--line);padding-block:clamp(18px,2.4vw,30px)}
+.mq-t{display:flex;width:max-content;will-change:transform}
+.mq-t span{font-family:var(--serif);font-style:italic;font-size:clamp(34px,4.6vw,72px);line-height:1.1;white-space:nowrap;padding-right:.5em;display:flex;align-items:center;gap:.5em}
+.mq-t span::after{content:"";width:.2em;height:.2em;border-radius:50%;background:var(--blush);flex:none}
+
+/* who for */
+#for{padding-block:clamp(90px,12vw,190px) clamp(70px,9vw,140px)}
+.sh{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 60px;align-items:end;margin-bottom:clamp(48px,6vw,90px)}
+.sh .lead{margin:0}
+.who{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.who li{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px 40px;align-items:baseline;padding:clamp(20px,2.2vw,30px) clamp(0px,1.5vw,20px);border-top:1px solid var(--line);transition:color .5s var(--ease)}
+.who li::before{content:"";position:absolute;inset:-1px 0 0;z-index:-1;background:var(--wine);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease)}
+.wt{font-family:var(--serif);font-size:clamp(30px,3.4vw,54px);line-height:1;transition:transform .6s var(--ease)}
+.wd{color:var(--mute);transition:color .5s}
+@media(hover:hover) and (pointer:fine){
+ .who li:hover{color:var(--cream)}
+ .who li:hover::before{transform:scaleY(1)}
+ .who li:hover .wd{color:rgba(243,235,225,.85)}
+ .who li:hover .wt{transform:translateX(18px);font-style:italic}
+}
+
+/* statement */
+#stm{padding-block:clamp(40px,6vw,90px) clamp(100px,13vw,200px)}
+.stm{font-family:var(--serif);font-size:clamp(36px,5.6vw,96px);line-height:1.02;letter-spacing:-.02em;margin:0 0 0 clamp(0px,14vw,240px);max-width:24ch}
+.stm em{color:var(--wine)}
+
+/* results */
+#results{background:var(--wine2);color:var(--cream);padding-block:clamp(80px,9vw,130px);position:relative;overflow:hidden}
+#results h2{max-width:13ch;margin-bottom:clamp(36px,5vw,64px)}
+.row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr) minmax(0,.9fr);gap:12px clamp(16px,3vw,56px);align-items:baseline;padding-block:clamp(18px,2.2vw,30px);border-top:1px solid rgba(243,235,225,.18)}
+.row:last-of-type{border-bottom:1px solid rgba(243,235,225,.18)}
+.fr{font-size:clamp(18px,1.6vw,24px);color:rgba(243,235,225,.6)}
+.fr em{font-style:normal;position:relative;white-space:nowrap}
+.stk{position:absolute;left:-2px;right:-2px;top:54%;height:2px;background:var(--blush);transform:scaleX(0);transform-origin:left}
+.nomo .stk{transform:scaleX(1)}
+.to{font-family:var(--serif);font-size:clamp(46px,7vw,124px);line-height:.92;font-style:italic;letter-spacing:-.03em}
+.to small{font-size:.3em;font-style:normal;color:var(--blush);margin-right:.4em;vertical-align:.5em;letter-spacing:0}
+.row p{margin:0;color:rgba(243,235,225,.8);font-size:16px;max-width:30ch}
+.pbar{display:none}
+.res-cta{margin-top:clamp(36px,4vw,56px)}
+#results.pin-on{padding-block:0;height:100vh;display:flex;align-items:center}
+#results.pin-on .wrap{width:100%}
+#results.pin-on h2{margin-bottom:clamp(24px,3vw,40px)}
+#results.pin-on .stage{position:relative;height:clamp(250px,36vh,380px)}
+#results.pin-on .row{position:absolute;inset:0;border:0;padding:0;align-items:center;grid-template-columns:minmax(0,.8fr) minmax(0,1.7fr) minmax(0,.9fr)}
+#results.pin-on .to{font-size:clamp(64px,8.6vw,150px)}
+#results.pin-on .pbar{display:flex;gap:8px;margin-top:clamp(20px,3vw,36px)}
+.pbar i{flex:1;height:2px;background:rgba(243,235,225,.18);position:relative;overflow:hidden}
+.pbar i b{position:absolute;inset:0;background:var(--blush);transform:scaleX(0);transform-origin:left}
+
+/* formats */
+#work{--wbg:#f3ebe1;--wink:#21140e;--wmute:#6b574a;--wline:rgba(33,20,14,.16);background:var(--wbg);color:var(--wink);padding-block:clamp(100px,12vw,180px) clamp(60px,8vw,120px)}
+#work .lead{color:var(--wmute)}
+.fm{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,6vw,110px);padding-block:clamp(56px,7vw,110px);border-top:1px solid var(--wline)}
+.fm-l{position:sticky;top:110px;align-self:start}
+.fm-l h3{font-size:clamp(40px,4.6vw,76px);margin-bottom:22px}
+.fm-l p{color:var(--wmute);max-width:36ch}
+.fm-l .lab{color:inherit;opacity:.7}
+.fm-l .btn{margin-top:14px}
+.fm-r h4{font-size:15px;font-weight:700;margin:0 0 12px;color:var(--wmute)}
+.ul{list-style:none;margin:0 0 28px;padding:0}
+.ul li{display:flex;gap:18px;align-items:baseline;padding:15px 0;border-top:1px solid var(--wline);font-size:clamp(17px,1.4vw,20px)}
+.ul li::before{content:"";width:12px;height:1px;background:currentColor;flex:none;transform:translateY(-5px);opacity:.6}
+.ul.two{columns:2;column-gap:40px}.ul.two li{break-inside:avoid}
+.note{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2vw,28px);line-height:1.2;margin:8px 0 0;max-width:28ch}
+.big8{display:flex;align-items:flex-end;gap:22px;margin-bottom:34px}
+.big8 b{font-family:var(--serif);font-weight:500;font-size:clamp(150px,19vw,300px);line-height:.76;color:var(--blush)}
+.big8 span{font-size:17px;max-width:16ch;padding-bottom:12px;opacity:.85}
+.gdir{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:10px}
+.gdir div{border-top:1px solid var(--wline);padding-top:18px}
+.gdir h5{font-family:var(--serif);font-weight:600;font-size:28px;line-height:1.08;margin:0 0 10px}
+.gdir p{margin:0;opacity:.8;font-size:15.5px}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,30%);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-width:thin;outline-offset:6px}
+.cov{scroll-snap-align:start;aspect-ratio:3/4;padding:22px;box-shadow:inset 0 0 0 1px rgba(243,235,225,.14);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform .6s var(--ease)}
+.cov:hover{transform:translateY(-6px)}
+.cov small{font-size:13px;font-weight:700;opacity:.8}
+.cov b{font-family:var(--serif);font-weight:500;font-size:clamp(28px,2.6vw,38px);line-height:1.02;position:relative}
+.cov span{font-size:13px;opacity:.75}
+.cov::after{content:"";position:absolute;right:-30%;bottom:-18%;width:90%;aspect-ratio:1;border:1px solid currentColor;border-radius:50%;opacity:.18}
+.k0{background:var(--wine);color:var(--cream)}.k1{background:var(--linen);color:var(--wine2)}.k2{background:var(--choc);color:var(--blush)}
+.k3{background:var(--blush);color:var(--wine2)}.k4{background:var(--sand);color:var(--choc)}.k5{background:var(--wine2);color:var(--linen)}
+.cov .pf{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cov .price{font-family:var(--serif);font-size:28px}
+.rail-b{display:flex;gap:8px;margin-top:14px;align-items:center}
+.rail-b button{width:48px;height:48px;border:1px solid currentColor;background:transparent;cursor:pointer;font-size:18px}
+.rail-b .soon{margin-left:auto;font-size:13px;font-weight:700;color:var(--wine)}
+
+/* about */
+#about{background:var(--linen);padding-block:clamp(100px,12vw,180px)}
+.ab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(36px,7vw,120px);align-items:start}
+.ab-l{position:sticky;top:100px}
+.port{margin:0;aspect-ratio:4/5;border-radius:999px 999px 0 0;overflow:hidden;background:var(--wine);position:relative;max-width:460px}
+.port-i{position:absolute;inset:-8% 0;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--cream);background:radial-gradient(120% 80% at 30% 20%,#8b2a3d 0%,#6b1b2b 38%,#3d0d18 100%)}
+.port-i img{width:100%;height:100%;object-fit:cover}
+.port-i b{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(150px,18vw,280px);line-height:.8;opacity:.9}
+.port-i span{font-size:13px;opacity:.75;margin-top:10px}
+.yrs{display:flex;align-items:flex-end;gap:6px;margin-top:28px}
+.yrs b{font-family:var(--serif);font-weight:500;font-size:clamp(90px,9vw,140px);line-height:.8;color:var(--wine)}
+.yrs p{margin:0 0 0 12px;font-size:15px;max-width:28ch;padding-bottom:8px}
+.ab h2{margin-bottom:clamp(36px,5vw,64px)}
+.ab-st{font-family:var(--serif);font-size:clamp(28px,2.7vw,42px);line-height:1.12;margin-bottom:clamp(40px,5vw,72px)}
+.ab-st p{margin:0 0 .6em}
+.blk{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding-block:28px;border-top:1px solid var(--line)}
+.blk h3{font-family:var(--sans);font-size:15px;font-weight:700;color:var(--wine);letter-spacing:0;line-height:1.5}
+.blk p{color:var(--mute)}.blk p:last-child{margin:0}
+.edu{list-style:none;margin:0;padding:0}
+.edu li{padding:16px 0;border-bottom:1px solid var(--line);display:grid;gap:2px}
+.edu li:first-child{padding-top:0}
+.edu small{font-size:13px;font-weight:700;color:var(--mute)}
+.edu b{font-family:var(--serif);font-size:clamp(24px,2vw,30px);font-weight:600;line-height:1.1}
+.edu span{font-size:15px;color:var(--mute)}
+.edu li.todo b,.edu li.todo span{color:var(--wine)}
+.edu li.todo b::after{content:" *"}
+.certs{margin-top:clamp(70px,9vw,130px)}
+.certs h3{font-size:clamp(34px,3.4vw,52px);margin-bottom:26px}
+.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.cert{margin:0}
+.paper{aspect-ratio:1.414/1;border:1px solid var(--line);background:var(--cream);display:grid;place-items:center;overflow:hidden;color:var(--mute);font-size:13px;transition:transform .6s var(--ease)}
+.paper img{width:100%;height:100%;object-fit:cover}
+.cert:hover .paper{transform:rotate(-1.5deg) translateY(-4px)}
+.cert figcaption{font-size:14.5px;margin-top:10px}
+
+/* stories */
+#stories{padding-block:clamp(90px,10vw,150px)}
+.st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px;margin-top:clamp(32px,5vw,56px)}
+.tm{border-top:2px solid var(--ink);padding-top:22px}
+.tm blockquote{margin:0 0 16px;font-family:var(--serif);font-size:26px;line-height:1.25}
+.tm .res{font-size:14px;color:var(--wine);font-weight:600}
+
+/* contact */
+#contact{background:var(--wine);color:var(--cream);padding-block:clamp(100px,12vw,180px) clamp(80px,9vw,130px)}
+#contact h2{font-size:clamp(56px,9vw,160px);line-height:.88;margin-bottom:clamp(40px,5vw,72px);max-width:12ch}
+.ct{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(36px,7vw,120px);align-items:start}
+.ct .lead{color:rgba(243,235,225,.85);margin-bottom:28px}
+.soc{display:grid;margin-top:28px;border-top:1px solid rgba(243,235,225,.22)}
+.soc a,.soc span{display:flex;justify-content:space-between;align-items:center;min-height:56px;border-bottom:1px solid rgba(243,235,225,.22);text-decoration:none;font-size:16px}
+.soc a::after{content:"↗";transition:transform .5s var(--ease)}
+.soc a:hover::after{transform:translate(4px,-4px)}
+form{display:grid;gap:26px}
+.fld{position:relative;display:grid}
+.fld label{font-size:14px;font-weight:600;color:rgba(243,235,225,.75);margin-bottom:4px}
+.fld input,.fld textarea{background:transparent;border:0;border-bottom:1px solid rgba(243,235,225,.4);padding:12px 0;font-size:clamp(18px,1.6vw,22px);color:var(--cream);border-radius:0;min-height:52px}
+.fld textarea{min-height:120px;resize:vertical}
+.fld input::placeholder,.fld textarea::placeholder{color:rgba(243,235,225,.45)}
+.fld::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--blush);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.fld:focus-within::after{transform:scaleX(1)}
+.fld input:focus,.fld textarea:focus{outline:none}
+.fld [aria-invalid=true]{border-bottom-color:var(--blush)}
+form .btn{justify-self:start}
+#fmsg{font-size:15px;margin:0}
+#fmsg:empty{display:none}
+#fmsg.ok{background:rgba(243,235,225,.1);padding:14px 16px}
+#fmsg.err{color:var(--blush)}
+
+/* footer */
+footer{background:var(--choc);color:var(--cream);padding-top:clamp(60px,7vw,100px);overflow:hidden}
+.ft{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);gap:40px}
+.ft p{color:rgba(243,235,225,.7);max-width:30ch;margin:0}
+.ft h5{font-size:14px;margin:0 0 12px;color:var(--blush);font-weight:600}
+.flogo{font-family:var(--serif);font-size:44px;font-weight:600;text-decoration:none;display:inline-block;margin-bottom:10px}
+.legal{display:grid;justify-items:start}
+.legal button{background:none;border:0;padding:6px 0;text-align:left;color:rgba(243,235,225,.85);cursor:pointer;font-size:15px;min-height:40px}
+.legal button:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.fc{display:grid;font-size:15px;color:rgba(243,235,225,.8);gap:8px}
+.mark{font-family:var(--serif);font-size:24vw;line-height:.74;letter-spacing:-.06em;white-space:nowrap;color:var(--wine);margin:clamp(40px,6vw,90px) 0 0;text-align:center;user-select:none}
+.bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid rgba(243,235,225,.14);padding-block:22px;font-size:13.5px;color:rgba(243,235,225,.6)}
+dialog{border:0;padding:36px;max-width:min(92vw,540px);background:var(--cream);color:var(--ink)}
+dialog::backdrop{background:rgba(33,20,14,.6)}
+dialog h3{font-size:34px;margin-bottom:12px}
+dialog p{color:var(--mute)}
+
+/* responsive */
+@media(max-width:1080px){
+ #nav,.hdc{display:none}
+ #menuBtn{display:grid}
+ .h-bot{grid-template-columns:minmax(0,1fr) auto}
+ .h-bot .hlead{grid-column:1/-1}
+ .gdir{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:860px){
+ .sh,.fm,.ab,.ct{grid-template-columns:minmax(0,1fr)}
+ .fm-l,.ab-l{position:static}
+ .who li{grid-template-columns:minmax(0,1fr);padding-inline:0}
+ .row{grid-template-columns:minmax(0,1fr);gap:6px}
+ .to{font-size:clamp(54px,15vw,110px)}
+ .blk{grid-template-columns:minmax(0,1fr);gap:8px}
+ .cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ft>div:first-child{grid-column:1/-1}
+ .rail{grid-auto-columns:minmax(220px,62%)}
+ .port{max-width:380px}
+ .hmeta{display:none}
+}
+@media(max-width:560px){
+ .logo{font-size:26px}
+ .hd{gap:12px}
+ .name{font-size:31vw;letter-spacing:-.06em}
+ :lang(ru) .name{font-size:25vw}
+ #heroIn{padding-top:100px}
+ .role{font-size:28px}
+ .h-bot{grid-template-columns:minmax(0,1fr)}
+ .scrl{display:none}
+ .ul.two{columns:1}
+ .ft{grid-template-columns:minmax(0,1fr)}
+ .big8{flex-direction:column;align-items:flex-start;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition:none!important;animation:none!important}
+ #pre{display:none}
+ .stk{transform:scaleX(1)}
+}
+</style>
+</head>
+<body>
+<div id="pre" aria-hidden="true"><div class="pn">Valeria</div><div class="pl"><i></i></div></div>
+<header id="hdr">
+ <div class="hd">
+  <a class="logo" href="#top">Valeria</a>
+  <nav id="nav" aria-label="Main"></nav>
+  <div class="lang" role="group" aria-label="Language">
+   <button type="button" data-l="en" aria-pressed="true">EN</button>
+   <button type="button" data-l="ru" aria-pressed="false">RU</button>
+  </div>
+  <a class="btn sm hdc" id="hdrCta" href="#contact">Book a Consultation</a>
+  <button type="button" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+ </div>
+</header>
+<div id="menu"><nav id="mnav" aria-label="Menu"></nav><div class="mf" id="mfoot"></div></div>
+<div id="cur" aria-hidden="true"><b></b></div>
+<main>
+ <section id="top"><canvas id="silk" aria-hidden="true"></canvas><div id="heroIn"><noscript><h1>Valeria</h1><p>Career Coach &amp; Consultant. Helping women build confidence, advance their careers and turn ambitions into meaningful results.</p></noscript></div></section>
+ <div id="mq"></div>
+ <section id="for" class="band"></section>
+ <section id="stm" class="band"></section>
+ <section id="results" class="band"></section>
+ <section id="work" class="band"></section>
+ <section id="about" class="band"></section>
+ <section id="stories" class="band" hidden></section>
+ <section id="contact" class="band"></section>
+</main>
+<footer id="ft"></footer>
+<dialog id="dlg"><h3 id="dlgT"></h3><p id="dlgP"></p><button class="btn sm" id="dlgX" type="button">Close</button></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+{
+/* =====================================================================
+   CONTENT: edit texts, photos, products and reviews here.
+   - Photos: paste an image address (or a file of this site) into CONFIG.photos.
+   - Products: CONFIG.products is 'soon' (planned covers), 'live' (cards
+     from work.dig.items with price and url) or 'hidden'.
+   - Reviews: add objects to stories.items in each language. With no
+     reviews the block and its menu link stay hidden.
+   - Booking: put a booking link (Calendly etc.) in CONFIG.bookingUrl.
+   ===================================================================== */
+const CONFIG = {
+  photos: { about: '', certs: ['', '', '', ''] },
+  products: 'soon',
+  bookingUrl: '',
+  email: 'email@example.com',
+  socials: [
+    { n: 'LinkedIn', u: '#' },
+    { n: 'Instagram', u: '#' },
+    { n: 'Telegram', u: '#' }
+  ]
+};
+
+const CONTENT = {
+en: {
+  meta: { title: 'Valeria career coach', desc: 'Valeria, career coach and consultant in Paris. Individual coaching, career consulting and small group programs for women: job search, promotion, leadership and confidence.' },
+  nav: [['for', 'Who I work with'], ['results', 'Results'], ['work', 'Formats'], ['about', 'About'], ['stories', 'Stories'], ['contact', 'Contact']],
+  cta: 'Book a Consultation', ctaShort: 'Book a Consultation', menu: 'Menu',
+  cur: { book: 'Book', drag: 'Drag' },
+  hero: {
+    name: 'Valeria', role: ['Career Coach', 'Consultant'],
+    lead: 'Helping women build confidence, advance their careers and turn ambitions into meaningful results.',
+    more: 'How I work', scroll: 'Scroll',
+    meta: 'Paris and online. More than five years in international tech. Coaching, CBT-informed practice and career consulting.'
+  },
+  pillars: ['Women’s Leadership', 'Career Development', 'Psychology & Personal Growth', 'Confidence & Self-Realisation'],
+  forWho: {
+    title: 'Who I work with',
+    lead: 'Women who want to grow professionally and are ready to look at what is holding them back. Most clients come with one of these:',
+    items: [
+      ['A promotion', 'You want to move up or reach the next professional level.'],
+      ['A leadership role', 'You want to lead people and show up with more confidence.'],
+      ['A new job', 'You are looking for a better role, changing profession or need a job-search strategy.'],
+      ['Your own project', 'You want to start a business, but fear and self-doubt keep stopping you.'],
+      ['Visibility', 'You want to talk about your work and achievements, online and in person.'],
+      ['Study abroad', 'You are applying to a university abroad, for a grant or a scholarship.'],
+      ['A direction', 'You feel capable of more, but don’t know which way to go yet.'],
+      ['Inner blocks', 'Anxiety, inner conflicts or limiting beliefs get in the way of your work.']
+    ]
+  },
+  stm: ['Career growth is never only about a better CV. It starts with what you allow yourself to want,', 'and the confidence to ask for it.'],
+  results: {
+    title: 'What changes after our work',
+    from: 'From', to: 'to',
+    rows: [
+      ['uncertainty', 'clarity', 'You know your goals and the direction you want to grow in.'],
+      ['self-doubt', 'confidence', 'You speak about yourself and your results without shrinking them.'],
+      ['job searching', 'a new career', 'You have a job, and a career strategy behind it.'],
+      ['idea', 'action', 'Your project has a concrete plan with first steps and dates.'],
+      ['employee', 'leader', 'You are ready for promotion and know how you want to lead.'],
+      ['fear', 'freedom', 'Inner barriers no longer decide what you try.']
+    ]
+  },
+  work: {
+    title: 'Formats',
+    lead: 'If you are not sure which format suits you, start with a consultation and we will choose together.',
+    ind: {
+      label: 'Individual work', btn: 'Book a session',
+      cards: [
+        { t: 'Coaching & CBT-informed sessions', d: 'Coaching combined with cognitive-behavioural tools, for what holds you back from the inside.', h: 'Topics',
+          l: ['Personal and professional goals', 'Self-doubt and fear of failure', 'Limiting beliefs and inner barriers', 'Difficult decisions', 'Professional and personal conflicts', 'Fear of being visible and voicing your ambitions', 'A career change or the launch of a project', 'Habits and an action plan that last'],
+          note: 'Coming later: professional image and self-presentation for women in leadership roles.' },
+        { t: 'Career consulting', d: 'Practical work on concrete career tasks, based on how the international job market actually hires.', h: 'Services', two: true,
+          l: ['Job-search strategy', 'Review of your experience and skills', 'Choosing career directions', 'CV and cover letter', 'LinkedIn profile', 'Interview preparation', 'Mock interviews', 'Difficult questions from recruiters', 'Salary negotiation', 'Promotion strategy', 'Self-presentation and personal brand', 'Networking strategy', 'Moving to a new industry or country', 'Applications for study programmes, grants and scholarships'] }
+      ]
+    },
+    grp: {
+      label: 'Group programs', title: 'Small groups', d: 'One meeting a week. Each participant works on her own goal, with the support of the others.', big: '8', cap: 'participants at most in each group', btn: 'Ask about the next group', h: 'Inside the program',
+      l: ['Work on each participant’s own goals', 'Practical exercises and discussion', 'Support and shared experience', 'A private club and extra materials', 'Learning materials and mini-courses included'],
+      dirs: [
+        { t: 'Group coaching & CBT-informed practices', d: 'Confidence, inner barriers, fears, goals, limiting beliefs and personal growth.' },
+        { t: 'Career development groups', d: 'Job search, interviews, promotion, leadership skills, starting your own project, personal brand and self-presentation.' }
+      ]
+    },
+    dig: {
+      label: 'Digital products', title: 'Guides and courses', soon: 'In preparation', waitBtn: 'Tell me when they are out', buyBtn: 'Buy', prev: 'Previous', next: 'Next',
+      lead: 'Self-study materials for the time between sessions, or for when you want to start on your own.',
+      plan: ['Job-search guide', 'Workbook for clarity', 'CV and LinkedIn templates', 'Interview mini-course', 'Webinar recordings', 'Confidence practices'],
+      items: []  /* e.g. { type:'Guide', t:'Job search guide', d:'…', price:'€19', url:'https://…' } */
+    }
+  },
+  about: {
+    title: 'About me',
+    story: ['I live in Paris.', 'I have changed careers and professional roles myself, so I know from experience what such a step costs and what helps to take it.'],
+    yrs: 'years in international tech B2B sales',
+    portrait: 'Place for Valeria’s portrait',
+    blocks: [
+      ['Experience', ['For more than five years I have worked in the international tech industry: B2B sales, international sales and business development.', 'So I see both sides of a career: the psychological one, and what employers on the international market actually expect.']]
+    ],
+    eduT: 'Education',
+    edu: [
+      ['Bachelor’s with honours', 'Conflict Studies', 'Saint Petersburg State University'],
+      ['Master’s', 'Field of study', 'University', true],
+      ['Coaching', 'Professional coach training', 'Erickson / ICF'],
+      ['In progress', 'Cognitive-behavioural approach', 'Association for Cognitive Behavioural Psychotherapy (AKPP)']
+    ],
+    certT: 'Diplomas and certificates', certBlank: 'Scan of the document',
+    certs: ['Bachelor’s diploma, SPbU', 'Master’s diploma', 'Coaching certificate, Erickson / ICF', 'CBT training, AKPP']
+  },
+  stories: {
+    title: 'Client stories',
+    items: []  /* e.g. { name:'Anna', role:'Product manager, Berlin', text:'…', result:'Promoted to team lead' } */
+  },
+  contact: {
+    title: 'Let’s talk about your next step',
+    lead: 'Write a few lines about where you are now and what you want to change. I will reply and suggest a format.',
+    name: 'Name', email: 'Email', msg: 'Message', ph: 'What would you like to work on?', send: 'Send request',
+    err: 'Please add your name, a valid email and a short message.',
+    ok: 'Thank you. This is a preview of the site, so the form is not connected yet. At launch it will send requests to Valeria’s inbox or booking calendar.'
+  },
+  footer: {
+    tag: 'Career coaching and consulting. Paris and online.',
+    legalT: 'Legal information', contactT: 'Contact', city: 'Paris, France',
+    legal: ['Mentions légales', 'Business details', 'Privacy policy', 'Cookie policy', 'Terms of sale (CGV)', 'Contact details'],
+    dlg: 'The official text and registration details will be provided separately and added here.',
+    close: 'Close', rights: '© 2026 Valeria', top: 'Back to top'
+  }
+},
+ru: {
+  meta: { title: 'Валерия, карьерный коуч', desc: 'Валерия, карьерный консультант и коуч в Париже. Индивидуальные консультации, карьерное консультирование и групповые программы для женщин: работа, повышение, лидерство, уверенность.' },
+  nav: [['for', 'Для кого'], ['results', 'Результаты'], ['work', 'Форматы'], ['about', 'Обо мне'], ['stories', 'Отзывы'], ['contact', 'Контакты']],
+  cta: 'Записаться на консультацию', ctaShort: 'Записаться', menu: 'Меню',
+  cur: { book: 'Записаться', drag: 'Листать' },
+  hero: {
+    name: 'Валерия', role: ['Карьерный консультант', 'коуч'],
+    lead: 'Помогаю женщинам определиться с целями, преодолеть внутренние барьеры и построить профессиональную жизнь, в которой есть уверенность, свобода и финансовая независимость.',
+    more: 'Как я работаю', scroll: 'Листайте',
+    meta: 'Париж и онлайн. Более пяти лет в международной технологической индустрии. Коучинг, практика с элементами КПТ и карьерное консультирование.'
+  },
+  pillars: ['Женское лидерство', 'Карьерное развитие', 'Психология и личностный рост', 'Уверенность и самореализация'],
+  forWho: {
+    title: 'Для кого',
+    lead: 'Для женщин, которые хотят большего от работы и жизни и готовы разобраться, что им мешает. Чаще всего ко мне приходят, чтобы:',
+    items: [
+      ['Найти работу мечты', 'А не соглашаться на то, что просто подвернулось.'],
+      ['Открыть своё дело', 'Довести идею до запуска, даже если страшно.'],
+      ['Стать финансово независимой', 'Зарабатывать больше и решать самой.'],
+      ['Найти своё направление', 'Понять, чего хочется на самом деле.'],
+      ['Поступить в университет', 'Учиться за рубежом, получить грант или стипендию.'],
+      ['Стать увереннее', 'Справляться со страхами и говорить о себе спокойно.'],
+      ['Найти баланс', 'Совместить личную жизнь и профессиональную реализацию.']
+    ]
+  },
+  stm: ['Карьерный рост никогда не сводится к хорошему резюме. Он начинается с того, чего вы разрешаете себе хотеть,', 'и с уверенности, чтобы об этом попросить.'],
+  results: {
+    title: 'Что меняется после работы со мной',
+    from: 'От', to: 'к',
+    rows: [
+      ['неопределённости', 'ясности', 'Вы понимаете свои цели и направление развития.'],
+      ['неуверенности', 'уверенности', 'Вы говорите о себе и своих результатах, не преуменьшая их.'],
+      ['поиска работы', 'новой карьере', 'У вас есть работа и карьерная стратегия.'],
+      ['идеи', 'действию', 'У проекта есть конкретный план, первые шаги и сроки.'],
+      ['сотрудника', 'лидеру', 'Вы готовы к повышению и понимаете, каким руководителем хотите быть.'],
+      ['страха', 'свободе', 'Внутренние барьеры больше не решают за вас.']
+    ]
+  },
+  work: {
+    title: 'Форматы работы',
+    lead: 'Если не знаете, какой формат подойдёт, начните с консультации, и мы выберем вместе.',
+    ind: {
+      label: 'Индивидуальная работа', btn: 'Записаться',
+      cards: [
+        { t: 'Коучинг и сессии с элементами КПТ', d: 'Коучинг вместе с когнитивно-поведенческими инструментами: для того, что мешает изнутри.', h: 'Темы',
+          l: ['Личные и профессиональные цели', 'Неуверенность и страх неудачи', 'Ограничивающие убеждения и внутренние барьеры', 'Сложные решения', 'Профессиональные и личные конфликты', 'Страх проявляться и заявлять о своих амбициях', 'Смена карьеры или запуск проекта', 'Устойчивые привычки и план действий'],
+          note: 'Позже: профессиональный образ и самопрезентация для женщин-руководителей.' },
+        { t: 'Карьерное консультирование', d: 'Практическая работа с конкретными задачами с учётом того, как на самом деле нанимают на международном рынке.', h: 'Услуги', two: true,
+          l: ['Стратегия поиска работы', 'Анализ опыта и компетенций', 'Выбор карьерных направлений', 'CV и Cover Letter', 'Профиль LinkedIn', 'Подготовка к собеседованиям', 'Тренировочные собеседования', 'Сложные вопросы рекрутеров', 'Переговоры о зарплате', 'Стратегия повышения', 'Самопрезентация и личный бренд', 'Стратегия нетворкинга', 'Переход в новую индустрию или страну', 'Поступление, гранты и стипендии'] }
+      ]
+    },
+    grp: {
+      label: 'Групповые программы', title: 'Малые группы', d: 'Одна встреча в неделю. Каждая участница работает со своим запросом при поддержке остальных.', big: '8', cap: 'участниц максимум в каждой группе', btn: 'Узнать о ближайшей группе', h: 'Что внутри',
+      l: ['Работа с запросом каждой участницы', 'Практические упражнения и обсуждения', 'Поддержка и обмен опытом', 'Закрытый клуб и дополнительные материалы', 'Образовательные материалы и мини-курсы в программе'],
+      dirs: [
+        { t: 'Групповой коучинг и практики КПТ', d: 'Уверенность, внутренние барьеры, страхи, цели, ограничивающие убеждения и личностный рост.' },
+        { t: 'Группы карьерного развития', d: 'Поиск работы, собеседования, повышение, лидерские навыки, собственный проект, личный бренд и самопрезентация.' }
+      ]
+    },
+    dig: {
+      label: 'Цифровые продукты', title: 'Гайды и курсы', soon: 'Готовятся', waitBtn: 'Сообщить, когда выйдут', buyBtn: 'Купить', prev: 'Назад', next: 'Вперёд',
+      lead: 'Материалы для самостоятельной работы: между встречами или если хочется начать самой.',
+      plan: ['Гайд по поиску работы', 'Рабочая тетрадь для ясности', 'Шаблоны CV и LinkedIn', 'Мини-курс по собеседованиям', 'Записи вебинаров', 'Практики уверенности'],
+      items: []
+    }
+  },
+  about: {
+    title: 'Обо мне',
+    story: ['Я живу в Париже.', 'Я сама меняла карьеру и профессиональные роли, поэтому по опыту знаю, чего стоит такой шаг и что помогает его сделать.'],
+    yrs: 'лет в международных B2B-продажах в технологической индустрии',
+    portrait: 'Место для портрета Валерии',
+    blocks: [
+      ['Опыт', ['Более пяти лет я работаю в международной технологической индустрии: B2B-продажи, международные продажи и развитие бизнеса.', 'Поэтому я вижу обе стороны карьеры: психологическую и то, чего на самом деле ждут работодатели на международном рынке.']]
+    ],
+    eduT: 'Образование',
+    edu: [
+      ['Бакалавриат с отличием', 'Конфликтология', 'Санкт-Петербургский государственный университет'],
+      ['Магистратура', 'Направление', 'Университет', true],
+      ['Коучинг', 'Профессиональная подготовка коучей', 'Erickson / ICF'],
+      ['В процессе', 'Когнитивно-поведенческий подход', 'Ассоциация когнитивно-поведенческой психотерапии (АКПП)']
+    ],
+    certT: 'Дипломы и сертификаты', certBlank: 'Скан документа',
+    certs: ['Диплом бакалавра, СПбГУ', 'Диплом магистра', 'Сертификат коуча, Erickson / ICF', 'Обучение КПТ, АКПП']
+  },
+  stories: { title: 'Отзывы', items: [] },
+  contact: {
+    title: 'Поговорим о вашем следующем шаге',
+    lead: 'Напишите пару строк о том, где вы сейчас и что хотите изменить. Я отвечу и предложу формат.',
+    name: 'Имя', email: 'Email', msg: 'Сообщение', ph: 'С чем хотите поработать?', send: 'Отправить заявку',
+    err: 'Пожалуйста, укажите имя, корректный email и короткое сообщение.',
+    ok: 'Спасибо. Это демо-версия сайта, поэтому форма пока не подключена. После запуска заявки будут приходить Валерии на почту или в календарь записи.'
+  },
+  footer: {
+    tag: 'Карьерное консультирование и коучинг. Париж и онлайн.',
+    legalT: 'Юридическая информация', contactT: 'Контакты', city: 'Париж, Франция',
+    legal: ['Mentions légales', 'Данные предпринимателя', 'Политика конфиденциальности', 'Политика cookies', 'Условия продажи (CGV)', 'Контактная информация'],
+    dlg: 'Официальный текст и реквизиты будут предоставлены отдельно и добавлены сюда.',
+    close: 'Закрыть', rights: '© 2026 Валерия', top: 'Наверх'
+  }
+}
+};
+
+/* ===== helpers ===== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const chars = t => [...t].map(c => `<span class="cm"><span>${esc(c)}</span></span>`).join('');
+const roll = t => `<span class="roll"><span data-t="${esc(t)}">${esc(t)}</span></span>`;
+const book = () => CONFIG.bookingUrl ? esc(CONFIG.bookingUrl) : '#contact';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const G = window.gsap, ST = window.ScrollTrigger, SPL = window.SplitText;
+const MO = !!(G && ST) && !RM;
+if (G && ST) G.registerPlugin(ST);
+if (G && SPL) G.registerPlugin(SPL);
+if (!MO) document.documentElement.classList.add('nomo');
+
+const S = { lang: 'en', intro: false };
+try { const s = localStorage.getItem('vl-lang'); if (s === 'ru' || s === 'en') S.lang = s; } catch (e) {}
+
+/* ===== rendering ===== */
+function render() {
+  const t = CONTENT[S.lang];
+  const hasStories = t.stories.items.length > 0;
+  document.documentElement.lang = S.lang;
+  document.title = t.meta.title;
+  const md = $('meta[name=description]'); if (md) md.setAttribute('content', t.meta.desc);
+  $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === S.lang)));
+  const links = t.nav.filter(([id]) => id !== 'stories' || hasStories);
+  $('#nav').innerHTML = links.map(([id, l]) => `<a href="#${id}">${esc(l)}</a>`).join('');
+  $('#mnav').innerHTML = links.map(([id, l]) => `<a href="#${id}"><span>${esc(l)}</span></a>`).join('');
+  $('#mfoot').innerHTML = `<a class="btn light" href="${book()}">${roll(t.cta)}</a><span>${esc(t.footer.city)}</span><span>${esc(CONFIG.email)}</span>`;
+  const hc = $('#hdrCta'); hc.innerHTML = roll(t.ctaShort); hc.href = CONFIG.bookingUrl || '#contact';
+  $('#menuBtn').setAttribute('aria-label', t.menu);
+  $('.logo').textContent = t.hero.name;
+  if ($('#pre')) $('#pre .pn').innerHTML = [...t.hero.name].map(c => `<span>${esc(c)}</span>`).join('');
+
+  const h = t.hero;
+  $('#heroIn').innerHTML = `
+   <div class="h-top"><p class="role hr">${esc(h.role[0])} <i>&amp;</i> ${esc(h.role[1])}</p><p class="hmeta hr">${esc(h.meta)}</p></div>
+   <h1 class="name" aria-label="${esc(h.name)}"><span aria-hidden="true">${chars(h.name)}</span></h1>
+   <div class="h-bot hr"><p class="hlead">${esc(h.lead)}</p>
+    <div class="hcta"><a class="btn light mag" href="${book()}" data-cur="${esc(t.cur.book)}">${roll(t.cta)}</a><a class="tl" href="#work">${roll(h.more)}</a></div>
+    <a class="scrl" href="#for">${esc(h.scroll)}</a></div>`;
+
+  const pills = t.pillars.map(p => `<span>${esc(p)}</span>`).join('');
+  $('#mq').innerHTML = `<div class="mq" aria-hidden="true"><div class="mq-t">${pills}${pills}${pills}</div></div><ul class="sr">${t.pillars.map(p => `<li>${esc(p)}</li>`).join('')}</ul>`;
+
+  const f = t.forWho;
+  $('#for').innerHTML = `<div class="wrap">
+   <div class="sh"><h2 class="sp">${esc(f.title)}</h2><p class="lead fade">${esc(f.lead)}</p></div>
+   <ul class="who">${f.items.map(([a, b]) => `<li><span class="wt">${esc(a)}</span><span class="wd">${esc(b)}</span></li>`).join('')}</ul></div>`;
+
+  const words = s => s.split(' ').map(w => `<span class="sw">${esc(w)}</span>`).join(' ');
+  $('#stm').innerHTML = `<div class="wrap"><p class="stm">${words(t.stm[0])} <em>${words(t.stm[1])}</em></p></div>`;
+
+  const r = t.results;
+  $('#results').innerHTML = `<div class="wrap">
+   <h2 class="sp">${esc(r.title)}</h2>
+   <div class="stage">${r.rows.map(([a, b, d]) => `<div class="row"><div class="fr">${esc(r.from)} <em>${esc(a)}<i class="stk"></i></em></div><div class="to"><small>${esc(r.to)}</small>${esc(b)}</div><p>${esc(d)}</p></div>`).join('')}</div>
+   <div class="pbar" aria-hidden="true">${r.rows.map(() => '<i><b></b></i>').join('')}</div>
+   <div class="res-cta"><a class="btn light mag" href="${book()}" data-cur="${esc(t.cur.book)}">${roll(t.cta)}</a></div></div>`;
+
+  const w = t.work, ind = w.ind, g = w.grp, dg = w.dig;
+  const ul = (l, two) => `<ul class="ul${two ? ' two' : ''}">${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  const live = CONFIG.products === 'live' && dg.items.length;
+  const covers = live
+    ? dg.items.map((p, i) => `<article class="cov k${i % 6}"><small>${esc(p.type)}</small><b>${esc(p.t)}</b><div><span>${esc(p.d)}</span><div class="pf"><span class="price">${esc(p.price)}</span><a class="btn sm light" href="${esc(p.url || '#contact')}">${roll(dg.buyBtn)}</a></div></div></article>`).join('')
+    : dg.plan.map((p, i) => `<article class="cov k${i % 6}"><small>${esc(dg.soon)}</small><b>${esc(p)}</b><span>${esc(t.hero.name)}</span></article>`).join('');
+  const dig = CONFIG.products === 'hidden' ? '' : `<article class="fm" data-bg="#f3ebe1" data-ink="#21140e" data-mute="#6b574a" data-line="rgba(33,20,14,.16)">
+     <div class="fm-l"><span class="lab">${esc(dg.label)}</span><h3 class="sp">${esc(dg.title)}</h3><p>${esc(dg.lead)}</p>${live ? '' : `<a class="btn ghost sm" href="#contact">${roll(dg.waitBtn)}</a>`}</div>
+     <div class="fm-r"><div class="rail" id="rail" tabindex="0" data-cur="${esc(t.cur.drag)}" aria-label="${esc(dg.title)}">${covers}</div>
+      <div class="rail-b"><button type="button" data-rail="-1" aria-label="${esc(dg.prev)}">←</button><button type="button" data-rail="1" aria-label="${esc(dg.next)}">→</button>${live ? '' : `<span class="soon">${esc(dg.soon)}</span>`}</div></div></article>`;
+  $('#work').innerHTML = `<div class="wrap">
+   <div class="sh"><h2 class="sp">${esc(w.title)}</h2><p class="lead fade">${esc(w.lead)}</p></div>
+   ${ind.cards.map((c, i) => `<article class="fm" data-bg="${i ? '#e6d8c6' : '#f3ebe1'}" data-ink="#21140e" data-mute="#6b574a" data-line="rgba(33,20,14,.16)">
+     <div class="fm-l"><span class="lab">${esc(ind.label)}</span><h3 class="sp">${esc(c.t)}</h3><p>${esc(c.d)}</p><a class="btn mag" href="${book()}" data-cur="${esc(t.cur.book)}">${roll(ind.btn)}</a></div>
+     <div class="fm-r"><h4>${esc(c.h)}</h4>${ul(c.l, c.two)}${c.note ? `<p class="note">${esc(c.note)}</p>` : ''}</div></article>`).join('')}
+   <article class="fm" data-bg="#21140e" data-ink="#f3ebe1" data-mute="rgba(243,235,225,.72)" data-line="rgba(243,235,225,.18)">
+     <div class="fm-l"><span class="lab">${esc(g.label)}</span><h3 class="sp">${esc(g.title)}</h3><p>${esc(g.d)}</p><a class="btn light mag" href="${book()}" data-cur="${esc(t.cur.book)}">${roll(g.btn)}</a></div>
+     <div class="fm-r"><div class="big8"><b data-count="${esc(g.big)}">${esc(g.big)}</b><span>${esc(g.cap)}</span></div><h4>${esc(g.h)}</h4>${ul(g.l)}
+      <div class="gdir">${g.dirs.map(d => `<div><h5>${esc(d.t)}</h5><p>${esc(d.d)}</p></div>`).join('')}</div></div></article>
+   ${dig}</div>`;
+
+  const a = t.about;
+  const port = CONFIG.photos.about ? `<img src="${esc(CONFIG.photos.about)}" alt="${esc(t.hero.name)}">` : `<b>${esc(t.hero.name[0])}</b><span>${esc(a.portrait)}</span>`;
+  $('#about').innerHTML = `<div class="wrap"><div class="ab">
+   <div class="ab-l"><figure class="port"><div class="port-i">${port}</div></figure>
+    <div class="yrs"><b data-count="5">5</b><b>+</b><p>${esc(a.yrs)}</p></div></div>
+   <div class="ab-r"><h2 class="sp">${esc(a.title)}</h2>
+    <div class="ab-st">${a.story.map(p => `<p class="ln">${esc(p)}</p>`).join('')}</div>
+    ${a.blocks.map(([ttl, ps]) => `<div class="blk"><h3>${esc(ttl)}</h3><div>${ps.map(p => `<p>${esc(p)}</p>`).join('')}</div></div>`).join('')}
+    <div class="blk"><h3>${esc(a.eduT)}</h3><ul class="edu">${a.edu.map(([y, ti, s, todo]) => `<li${todo ? ' class="todo"' : ''}><small>${esc(y)}</small><b>${esc(ti)}</b><span>${esc(s)}</span></li>`).join('')}</ul></div>
+   </div></div>
+   <div class="certs"><h3 class="sp">${esc(a.certT)}</h3><div class="cgrid">${a.certs.map((c, i) => `<figure class="cert"><div class="paper">${CONFIG.photos.certs[i] ? `<img src="${esc(CONFIG.photos.certs[i])}" alt="${esc(c)}">` : esc(a.certBlank)}</div><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div></div></div>`;
+
+  const st = t.stories, sec = $('#stories');
+  sec.hidden = !hasStories;
+  sec.innerHTML = !hasStories ? '' : `<div class="wrap"><h2 class="sp">${esc(st.title)}</h2>
+   <div class="st-grid">${st.items.map(s => `<article class="tm"><blockquote>${esc(s.text)}</blockquote>${s.result ? `<p class="res">${esc(s.result)}</p>` : ''}<p><b>${esc(s.name)}</b>, ${esc(s.role)}</p></article>`).join('')}</div></div>`;
+
+  const c = t.contact;
+  $('#contact').innerHTML = `<div class="wrap"><h2 class="sp">${esc(c.title)}</h2>
+   <div class="ct"><div><p class="lead">${esc(c.lead)}</p>
+    ${CONFIG.bookingUrl ? `<a class="btn light mag" href="${esc(CONFIG.bookingUrl)}">${roll(t.cta)}</a>` : ''}
+    <div class="soc">${CONFIG.socials.map(s => `<a href="${esc(s.u)}">${esc(s.n)}</a>`).join('')}<span>${esc(CONFIG.email)}</span></div></div>
+   <form id="form" novalidate>
+    <div class="fld"><label for="fName">${esc(c.name)}</label><input id="fName" name="name" autocomplete="name" required></div>
+    <div class="fld"><label for="fEmail">${esc(c.email)}</label><input id="fEmail" name="email" type="email" autocomplete="email" required></div>
+    <div class="fld"><label for="fMsg">${esc(c.msg)}</label><textarea id="fMsg" name="message" placeholder="${esc(c.ph)}" required></textarea></div>
+    <button class="btn light mag" type="submit">${roll(c.send)}</button>
+    <p id="fmsg" role="status" aria-live="polite"></p>
+   </form></div></div>`;
+
+  const ft = t.footer;
+  $('#ft').innerHTML = `<div class="band"><div class="wrap ft">
+   <div><a class="flogo" href="#top">${esc(h.name)}</a><p>${esc(ft.tag)}</p></div>
+   <div><h5>${esc(ft.legalT)}</h5><div class="legal">${ft.legal.map((l, i) => `<button type="button" data-legal="${i}">${esc(l)}</button>`).join('')}</div></div>
+   <div><h5>${esc(ft.contactT)}</h5><div class="fc"><span>${esc(ft.city)}</span><span>${esc(CONFIG.email)}</span>${CONFIG.socials.map(s => `<a href="${esc(s.u)}">${esc(s.n)}</a>`).join('')}</div></div></div></div>
+   <div class="mark" aria-hidden="true">${chars(h.name)}</div>
+   <div class="band"><div class="wrap bot"><span>${esc(ft.rights)}</span><a href="#top">${esc(ft.top)}</a></div></div>`;
+  $('#dlgX').textContent = ft.close;
+}
+
+/* ===== smooth scroll ===== */
+let lenis = null;
+if (MO && window.Lenis) {
+  lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.95 });
+  lenis.on('scroll', ST.update);
+  G.ticker.add(time => lenis.raf(time * 1000));
+  G.ticker.lagSmoothing(0);
+}
+window.__lenis = lenis;
+function go(el) {
+  if (!el) return;
+  const isTop = el === document.body;
+  if (lenis) lenis.scrollTo(isTop ? 0 : el, { duration: 1.4 });
+  else if (isTop) scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
+  else el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
+}
+
+/* ===== silk (WebGL) ===== */
+const silk = (() => {
+  const cv = $('#silk');
+  const flat = () => { cv.style.background = 'radial-gradient(120% 90% at 70% 30%,#8b2a3d,#3d0d18 70%)'; return { start() {}, stop() {} }; };
+  let gl = null;
+  try { gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' }); } catch (e) {}
+  if (!gl) return flat();
+  const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const fs = `precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;
+  float fold(vec2 p,float s){return sin(p.x*1.6+p.y*.7+s)+.6*sin(p.x*2.9-p.y*1.4+s*1.4)+.22*sin(p.x*4.4+p.y*2.6-s*.9);}
+  void main(){
+    vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*vec2(r.x/r.y,1.)*2.2;
+    float s=t*.22;
+    p+=vec2(m.x*.35,m.y*.25);
+    p.y+=.35*sin(p.x*.8+s*.7);
+    p.x+=.25*sin(p.y*1.1-s*.5);
+    float h=fold(p,s);
+    float e=.02;
+    float hx=fold(p+vec2(e,0.),s)-h;float hy=fold(p+vec2(0.,e),s)-h;
+    vec3 n=normalize(vec3(-hx/e*.26,-hy/e*.26,1.));
+    vec3 L=normalize(vec3(-.5+m.x*.3,.6+m.y*.2,.75));
+    float dif=max(dot(n,L),0.);
+    float spec=pow(max(dot(reflect(-L,n),vec3(0.,0.,1.)),0.),26.);float rim=pow(1.-max(n.z,0.),2.);
+    vec3 deep=vec3(.13,.03,.055);vec3 wine=vec3(.42,.105,.17);vec3 rose=vec3(.93,.72,.74);
+    vec3 col=mix(deep,wine,smoothstep(.15,.95,dif));
+    col+=rose*spec*.7;col+=vec3(.55,.2,.26)*rim*.3;
+    col+=vec3(.06,.015,.02)*h;
+    float v=smoothstep(1.35,.2,length((uv-vec2(r.x>r.y?.62:.5,.55))*vec2(1.,1.2)));
+    col*=.55+.55*v;
+    gl_FragColor=vec4(col,1.);
+  }`;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return flat();
+  gl.useProgram(pr);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const uR = gl.getUniformLocation(pr, 'r'), uT = gl.getUniformLocation(pr, 't'), uM = gl.getUniformLocation(pr, 'm');
+  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+  addEventListener('pointermove', e => { mouse.tx = e.clientX / innerWidth - .5; mouse.ty = .5 - e.clientY / innerHeight; }, { passive: true });
+  let raf = 0, run = false;
+  const t0 = performance.now();
+  const size = () => {
+    const q = Math.min(devicePixelRatio || 1, 1.5) * .7;
+    const w = Math.max(1, Math.round(cv.clientWidth * q)), hh = Math.max(1, Math.round(cv.clientHeight * q));
+    if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; gl.viewport(0, 0, w, hh); }
+  };
+  const draw = now => {
+    size();
+    mouse.x += (mouse.tx - mouse.x) * .04; mouse.y += (mouse.ty - mouse.y) * .04;
+    gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, RM ? 8 : (now - t0) / 1000 + 8); gl.uniform2f(uM, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  const loop = now => { draw(now); if (run) raf = requestAnimationFrame(loop); };
+  draw(performance.now());
+  addEventListener('resize', () => draw(performance.now()));
+  return {
+    start() { if (RM || run) return; run = true; raf = requestAnimationFrame(loop); },
+    stop() { run = false; cancelAnimationFrame(raf); }
+  };
+})();
+const silkIO = new IntersectionObserver(es => { for (const e of es) (e.isIntersecting && !document.hidden) ? silk.start() : silk.stop(); });
+silkIO.observe($('#top'));
+document.addEventListener('visibilitychange', () => { if (document.hidden) silk.stop(); else if ($('#top').getBoundingClientRect().bottom > 0) silk.start(); });
+
+/* ===== motion ===== */
+let ctx = null;
+function splitUp(el, start) {
+  if (SPL) {
+    SPL.create(el, { type: 'lines', mask: 'lines', autoSplit: true, onSplit(self) {
+      return G.from(self.lines, { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: .09, scrollTrigger: { trigger: el, start: start || 'top 86%', once: true } });
+    } });
+  } else {
+    G.from(el, { y: 40, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 86%', once: true } });
+  }
+}
+function motion() {
+  if (!MO) return;
+  ctx = G.context(() => {
+    /* hero */
+    const name = $$('#heroIn .name .cm > span');
+    if (!S.intro) { G.set(name, { yPercent: 115 }); G.set('#heroIn .hr', { opacity: 0, y: 24 }); G.set('#silk', { scale: 1.18 }); }
+    G.to('#heroIn .name', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true } });
+    G.to('#silk', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true } });
+
+    /* headings and leads */
+    $$('h2.sp, h3.sp').forEach(el => splitUp(el));
+    $$('.fade').forEach(el => G.from(el, { y: 30, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }));
+
+    /* who list rows */
+    $$('.who li').forEach(li => G.from(li, { y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: li, start: 'top 92%', once: true } }));
+
+    /* statement: words light up with scroll */
+    G.fromTo('.stm .sw', { opacity: .14 }, { opacity: 1, stagger: .08, ease: 'none', scrollTrigger: { trigger: '.stm', start: 'top 80%', end: 'bottom 45%', scrub: .6 } });
+
+    /* results */
+    const mm = G.matchMedia();
+    mm.add('(min-width: 861px) and (min-height: 600px)', () => {
+      const sec = $('#results'); sec.classList.add('pin-on');
+      const rows = $$('#results .row'), bars = $$('#results .pbar b');
+      G.set(rows, { autoAlpha: 0 }); G.set(rows[0], { autoAlpha: 1 });
+      const tl = G.timeline({ defaults: { ease: 'power2.inOut' }, scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + innerHeight * rows.length * .75, pin: true, scrub: .8, anticipatePin: 1, invalidateOnRefresh: true } });
+      rows.forEach((row, i) => {
+        tl.to($('.stk', row), { scaleX: 1, duration: .6 }, i ? '+=.15' : 0);
+        tl.to(bars[i], { scaleX: 1, duration: .9 }, '<');
+        tl.from($('.to', row), { color: 'rgba(243,235,225,.3)', duration: .6 }, '<');
+        if (i < rows.length - 1) {
+          tl.to(row, { autoAlpha: 0, yPercent: -40, duration: .6 }, '+=.35');
+          tl.fromTo(rows[i + 1], { autoAlpha: 0, yPercent: 40 }, { autoAlpha: 1, yPercent: 0, duration: .6 }, '<.15');
+        }
+      });
+      tl.to({}, { duration: .4 });
+      return () => sec.classList.remove('pin-on');
+    });
+    mm.add('(max-width: 860px), (max-height: 599px)', () => {
+      $$('#results .row').forEach(row => {
+        const tl = G.timeline({ scrollTrigger: { trigger: row, start: 'top 82%', once: true } });
+        tl.from(row, { y: 40, opacity: 0, duration: 1, ease: 'expo.out' }).to($('.stk', row), { scaleX: 1, duration: .7, ease: 'power2.inOut' }, '-=.4');
+      });
+    });
+
+    /* formats: background follows the block in view */
+    const work = $('#work');
+    const paint = d => G.to(work, { '--wbg': d.bg, '--wink': d.ink, '--wmute': d.mute, '--wline': d.line, duration: .8, ease: 'power2.out', overwrite: 'auto' });
+    $$('#work .fm').forEach(fm => {
+      ST.create({ trigger: fm, start: 'top 55%', end: 'bottom 55%', onEnter: () => paint(fm.dataset), onEnterBack: () => paint(fm.dataset) });
+      const its = $$('.ul li, .gdir > div, .note', fm);
+      if (its.length) G.from(its, { y: 24, opacity: 0, duration: .9, ease: 'expo.out', stagger: .04, scrollTrigger: { trigger: $('.fm-r', fm), start: 'top 85%', once: true } });
+    });
+    ST.create({ trigger: work, start: 'top 55%', onLeaveBack: () => paint({ bg: '#f3ebe1', ink: '#21140e', mute: '#6b574a', line: 'rgba(33,20,14,.16)' }) });
+    $$('[data-count]').forEach(el => G.from(el, { textContent: 0, duration: 1.6, ease: 'power2.out', snap: { textContent: 1 }, scrollTrigger: { trigger: el, start: 'top 85%', once: true } }));
+    if ($('.rail')) G.from('.cov', { y: 60, opacity: 0, rotate: 2, duration: 1.1, ease: 'expo.out', stagger: .07, scrollTrigger: { trigger: '.rail', start: 'top 85%', once: true } });
+
+    /* about */
+    G.fromTo('.port', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: 'expo.inOut', scrollTrigger: { trigger: '.port', start: 'top 80%', once: true } });
+    G.fromTo('.port-i', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '#about', start: 'top bottom', end: 'bottom top', scrub: true } });
+    $$('.ab-st .ln').forEach(el => splitUp(el, 'top 88%'));
+    G.from('.blk, .edu li', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: .06, scrollTrigger: { trigger: '.blk', start: 'top 85%', once: true } });
+    G.from('.cert', { y: 50, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '.cgrid', start: 'top 88%', once: true } });
+
+    /* contact + footer */
+    G.from('#form .fld, #form .btn, .soc > *', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: .07, scrollTrigger: { trigger: '.ct', start: 'top 82%', once: true } });
+    G.from('.mark .cm > span', { yPercent: 100, duration: 1.4, ease: 'expo.out', stagger: .05, scrollTrigger: { trigger: '.mark', start: 'top 95%', once: true } });
+
+    /* marquee driven by scroll velocity */
+    const track = $('.mq-t');
+    let x = 0, dir = 1;
+    const tick = () => {
+      const v = lenis ? lenis.velocity : 0;
+      if (Math.abs(v) > .1) dir = v > 0 ? 1 : -1;
+      x -= (0.6 + Math.min(Math.abs(v) * .35, 14)) * dir;
+      const ww = track.scrollWidth / 3;
+      if (x <= -ww) x += ww; if (x > 0) x -= ww;
+      G.set(track, { x });
+    };
+    G.ticker.add(tick);
+
+    /* magnetic buttons */
+    if (FINE) $$('.mag').forEach(el => {
+      const xTo = G.quickTo(el, 'x', { duration: .6, ease: 'power3.out' }), yTo = G.quickTo(el, 'y', { duration: .6, ease: 'power3.out' });
+      el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * .25); yTo((e.clientY - r.top - r.height / 2) * .35); });
+      el.addEventListener('pointerleave', () => { xTo(0); yTo(0); });
+    });
+
+    return () => G.ticker.remove(tick);
+  });
+}
+
+function intro() {
+  const pre = $('#pre');
+  if (!MO) { if (pre) pre.remove(); S.intro = true; return; }
+  const name = $$('#heroIn .name .cm > span'), pch = $$('#pre .pn span');
+  pre.style.animation = 'none';
+  G.timeline({ onComplete: () => { pre.remove(); S.intro = true; } })
+    .from(pch, { yPercent: 110, duration: .9, ease: 'expo.out', stagger: .04 })
+    .to('#pre .pl i', { scaleX: 1, duration: 1, ease: 'power2.inOut' }, 0)
+    .to(pch, { yPercent: -110, duration: .6, ease: 'expo.in', stagger: .03 }, '>-0.05')
+    .to(pre, { yPercent: -100, duration: 1.1, ease: 'expo.inOut' }, '<.3')
+    .to('#silk', { scale: 1, duration: 2, ease: 'expo.out' }, '<.35')
+    .to(name, { yPercent: 0, duration: 1.4, ease: 'expo.out', stagger: .06 }, '<.2')
+    .to('#heroIn .hr', { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: .1 }, '<.5');
+}
+
+/* ===== header, menu, cursor ===== */
+const hdr = $('#hdr');
+let lastY = 0;
+function onScroll() {
+  const y = scrollY, heroH = $('#top').offsetHeight;
+  hdr.classList.toggle('solid', y > heroH - 80);
+  if (!document.body.classList.contains('menu-open')) hdr.classList.toggle('hide', y > lastY + 2 && y > heroH * .6);
+  lastY = y;
+}
+addEventListener('scroll', onScroll, { passive: true });
+function menu(open) {
+  document.body.classList.toggle('menu-open', open);
+  $('#menuBtn').setAttribute('aria-expanded', String(open));
+  if (lenis) open ? lenis.stop() : lenis.start();
+  if (open && MO) G.from('#mnav a span', { yPercent: 110, duration: 1, ease: 'expo.out', stagger: .06, delay: .25 });
+}
+$('#menuBtn').addEventListener('click', () => menu(!document.body.classList.contains('menu-open')));
+addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) menu(false); });
+
+if (FINE && MO) {
+  document.documentElement.classList.add('has-cur');
+  const cur = $('#cur'), lbl = $('b', cur);
+  const cx = G.quickTo(cur, 'x', { duration: .45, ease: 'power3.out' }), cy = G.quickTo(cur, 'y', { duration: .45, ease: 'power3.out' });
+  addEventListener('pointermove', e => {
+    cx(e.clientX); cy(e.clientY); cur.classList.add('on');
+    const tg = e.target.closest('[data-cur]');
+    cur.classList.toggle('big', !!tg);
+    lbl.textContent = tg ? tg.dataset.cur : '';
+    cur.classList.toggle('lt', !!e.target.closest('#top, #results, #contact, footer, #menu, .fm[data-ink="#f3ebe1"]'));
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => cur.classList.remove('on'));
+}
+
+/* ===== events (delegated, survive re-render) ===== */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (a) {
+    const id = a.getAttribute('href');
+    const el = id === '#top' ? document.body : (id.length > 1 ? document.getElementById(id.slice(1)) : null);
+    if (el) { e.preventDefault(); if (document.body.classList.contains('menu-open')) menu(false); go(el); }
+    return;
+  }
+  const lb = e.target.closest('[data-legal]');
+  if (lb) {
+    const ft = CONTENT[S.lang].footer, d = $('#dlg');
+    $('#dlgT').textContent = ft.legal[+lb.dataset.legal]; $('#dlgP').textContent = ft.dlg;
+    try { d.showModal(); } catch (err) { d.setAttribute('open', ''); }
+    return;
+  }
+  const rb = e.target.closest('[data-rail]');
+  if (rb) { const rail = $('#rail'); rail.scrollBy({ left: +rb.dataset.rail * rail.clientWidth * .8, behavior: RM ? 'auto' : 'smooth' }); }
+});
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'form') return;
+  e.preventDefault();
+  const c = CONTENT[S.lang].contact, m = $('#fmsg');
+  const n = $('#fName'), em = $('#fEmail'), ms = $('#fMsg');
+  const bad = [[n, !n.value.trim()], [em, !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())], [ms, !ms.value.trim()]];
+  bad.forEach(([el, b]) => el.setAttribute('aria-invalid', String(b)));
+  const ok = !bad.some(x => x[1]);
+  m.className = ok ? 'ok' : 'err';
+  m.textContent = ok ? c.ok : c.err;
+  if (!ok) bad.find(x => x[1])[0].focus();
+});
+$('#dlgX').addEventListener('click', () => { const d = $('#dlg'); try { d.close(); } catch (err) { d.removeAttribute('open'); } });
+
+/* ===== language switch keeps the reader on the same section ===== */
+function setLang(l) {
+  if (l === S.lang || !CONTENT[l]) return;
+  const secs = $$('main section:not([hidden])');
+  let cur = secs[0];
+  for (const s of secs) if (s.getBoundingClientRect().top <= 120) cur = s;
+  const r0 = cur.getBoundingClientRect(), ratio = Math.max(0, -r0.top) / (r0.height || 1);
+  const id = cur.id;
+  S.lang = l;
+  try { localStorage.setItem('vl-lang', l); } catch (err) {}
+  if (ctx) ctx.revert();
+  /* build triggers at the top, so none fires while others are being created */
+  if (lenis) lenis.scrollTo(0, { immediate: true, force: true }); else scrollTo(0, 0);
+  render();
+  motion();
+  if (MO) ST.refresh();
+  const nc = document.getElementById(id) || cur;
+  const r1 = nc.getBoundingClientRect();
+  const target = r1.top + scrollY + ratio * r1.height;
+  if (lenis) lenis.scrollTo(target, { immediate: true, force: true }); else scrollTo(0, target);
+  if (MO) ST.update();
+  onScroll();
+}
+$$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
+
+/* ===== start ===== */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+scrollTo(0, 0);
+render();
+motion();
+intro();
+onScroll();
+if (MO && document.fonts) document.fonts.ready.then(() => ST.refresh());
+}
+</script>
+</body>
+</html>
