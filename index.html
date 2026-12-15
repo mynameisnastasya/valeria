@@ -124,7 +124,7 @@ button,input,textarea{font:inherit;color:inherit}
 .h-bot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) auto;gap:24px 48px;align-items:end;border-top:1px solid rgba(243,235,225,.28);padding-top:24px}
 .hlead{font-size:clamp(17px,1.4vw,20px);line-height:1.5;margin:0;max-width:36ch}
 .hcta{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
-.scrl{font-size:13px;font-weight:600;text-decoration:none;display:flex;align-items:center;gap:12px;min-height:44px;writing-mode:vertical-rl;transform:rotate(180deg);padding-inline:12px}
+.scrl{font-size:13px;font-weight:600;text-decoration:none;display:flex;align-items:center;gap:12px;min-height:44px;writing-mode:vertical-rl;transform:rotate(180deg);padding:0 12px}
 .scrl::before{content:"";width:1px;height:46px;background:currentColor;animation:drip 2.2s var(--ease) infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:bottom}45%{transform:scaleY(1);transform-origin:bottom}55%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(0);transform-origin:top}}
 
@@ -349,6 +349,13 @@ dialog p{color:var(--mute)}
  #pre{display:none}
  .stk{transform:scaleX(1)}
 }
+/* stacked sections: the next block slides over the previous one */
+html.stack main>*{position:relative;background-color:var(--cream)}
+html.stack main>.stack-sec{position:sticky!important;will-change:transform}
+html.stack .stack-sec.stack-off{opacity:0}
+html.stack .stack-in{border-radius:var(--stk-r,0px) var(--stk-r,0px) 0 0;box-shadow:0 -24px 60px -30px rgba(33,10,16,.45)}
+html.stack #mq{overflow:hidden}
+.stack-dim{position:absolute;inset:0;z-index:30;background:#160609;opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
@@ -741,6 +748,7 @@ function render() {
 }
 
 /* ===== smooth scroll ===== */
+const HTML = document.documentElement;
 let lenis = null;
 if (MO && window.Lenis) {
   lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.95 });
@@ -752,8 +760,9 @@ window.__lenis = lenis;
 function go(el) {
   if (!el) return;
   const isTop = el === document.body;
-  if (lenis) lenis.scrollTo(isTop ? 0 : el, { duration: 1.4 });
+  if (lenis) lenis.scrollTo(isTop ? 0 : flowY(el), { duration: 1.4 });
   else if (isTop) scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
+  else if (HTML.classList.contains('stack')) scrollTo({ top: flowY(el), behavior: 'smooth' });
   else el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
 }
 
@@ -822,7 +831,7 @@ const silk = (() => {
 })();
 const silkIO = new IntersectionObserver(es => { for (const e of es) (e.isIntersecting && !document.hidden) ? silk.start() : silk.stop(); });
 silkIO.observe($('#top'));
-document.addEventListener('visibilitychange', () => { if (document.hidden) silk.stop(); else if ($('#top').getBoundingClientRect().bottom > 0) silk.start(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) silk.stop(); else if (!S.heroCovered && $('#top').getBoundingClientRect().bottom > 0) silk.start(); });
 
 /* ===== motion ===== */
 let ctx = null;
@@ -841,8 +850,8 @@ function motion() {
     /* hero */
     const name = $$('#heroIn .name .cm > span');
     if (!S.intro) { G.set(name, { yPercent: 115 }); G.set('#heroIn .hr', { opacity: 0, y: 24 }); G.set('#silk', { scale: 1.18 }); }
-    G.to('#heroIn .name', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true } });
-    G.to('#silk', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true } });
+    G.to('#heroIn .name', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: '#mq', start: 'top bottom', end: 'top top', scrub: true } });
+    G.to('#silk', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '#mq', start: 'top bottom', end: 'top top', scrub: true } });
 
     /* headings and leads */
     $$('h2.sp, h3.sp').forEach(el => splitUp(el));
@@ -903,6 +912,25 @@ function motion() {
     G.from('#form .fld, #form .btn, .soc > *', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: .07, scrollTrigger: { trigger: '.ct', start: 'top 82%', once: true } });
     G.from('.mark .cm > span', { yPercent: 100, duration: 1.4, ease: 'expo.out', stagger: .05, scrollTrigger: { trigger: '.mark', start: 'top 95%', once: true } });
 
+    /* stacked sections: the block below slides up over the one before it,
+       which stays in place, shrinks a little and dims.
+       Made after the results pin, so their start points include its extra scroll */
+    const small = matchMedia('(max-width: 860px)').matches;
+    HTML.classList.add('stack');
+    const dims = [];
+    STACK.forEach(([a, b]) => {
+      const el = $(a), nx = $(b);
+      if (!el || !nx) return;
+      el.classList.add('stack-sec'); nx.classList.add('stack-in');
+      const d = document.createElement('i'); d.className = 'stack-dim'; d.setAttribute('aria-hidden', 'true'); el.appendChild(d); dims.push(d);
+      G.timeline({ scrollTrigger: { trigger: nx, start: 'top bottom', end: 'top top', scrub: true } })
+        .fromTo(el, { scale: 1 }, { scale: small ? .95 : .92, ease: 'none' }, 0)
+        .fromTo(d, { opacity: 0 }, { opacity: el.id === 'top' ? .6 : .32, ease: 'none' }, 0)
+        .fromTo(nx, { '--stk-r': (small ? 22 : 36) + 'px' }, { '--stk-r': '0px', ease: 'none' }, 0);
+      ST.create({ trigger: nx, start: 'top top', onEnter: () => cover(el, true), onLeaveBack: () => cover(el, false) });
+    });
+    stackTops();
+
     /* marquee driven by scroll velocity */
     const track = $('.mq-t');
     let x = 0, dir = 1;
@@ -923,9 +951,59 @@ function motion() {
       el.addEventListener('pointerleave', () => { xTo(0); yTo(0); });
     });
 
-    return () => G.ticker.remove(tick);
+    return () => {
+      G.ticker.remove(tick);
+      dims.forEach(d => d.remove());
+      HTML.classList.remove('stack');
+      $$('main > *').forEach(el => { el.classList.remove('stack-sec', 'stack-in', 'stack-off'); el.style.zIndex = el.style.top = el.style.transformOrigin = ''; });
+      if (S.heroCovered) { S.heroCovered = false; silk.start(); }
+    };
   });
 }
+
+/* ===== stacked sections helpers ===== */
+const STACK = [['#top', '#mq'], ['#stm', '#results'], ['#work', '#about'], ['#about', '#contact']];
+/* a sticky block rests on its bottom edge, or on the top when it is shorter than the screen */
+function stackTops() {
+  if (!HTML.classList.contains('stack')) return;
+  const vh = innerHeight;
+  /* later blocks lie above earlier ones; set again after each refresh, since the results pin rebuilds its wrapper */
+  $$('main > *').forEach((el, i) => { el.style.zIndex = i + 1; });
+  $$('.stack-sec').forEach(el => {
+    const h = el.offsetHeight, top = Math.min(0, vh - h);
+    el.style.top = top + 'px';
+    el.style.transformOrigin = '50% ' + Math.round((-top + Math.min(h, -top + vh)) / 2) + 'px';
+  });
+}
+function cover(el, on) {
+  el.classList.toggle('stack-off', on);
+  if (el.id === 'top') { S.heroCovered = on; on ? silk.stop() : silk.start(); }
+}
+/* where a block sits in the normal page flow, ignoring the sticky offset */
+function flowY(el) {
+  const st = HTML.classList.contains('stack');
+  if (st) HTML.classList.remove('stack');
+  const y = el.getBoundingClientRect().top + scrollY;
+  if (st) HTML.classList.add('stack');
+  return y;
+}
+if (ST) {
+  ST.addEventListener('refreshInit', () => { HTML.dataset.stk = HTML.classList.contains('stack') ? '1' : ''; HTML.classList.remove('stack'); });
+  ST.addEventListener('refresh', () => { if (HTML.dataset.stk) { HTML.classList.add('stack'); stackTops(); } });
+}
+/* keyboard focus inside a covered block: bring it back into view */
+document.addEventListener('focusin', e => {
+  if (!HTML.classList.contains('stack')) return;
+  const sec = e.target.closest && e.target.closest('.stack-sec');
+  if (!sec) return;
+  const i = STACK.findIndex(p => $(p[0]) === sec), nx = i > -1 && $(STACK[i][1]);
+  if (!nx) return;
+  const r = e.target.getBoundingClientRect();
+  if (r.bottom > nx.getBoundingClientRect().top - 8 || sec.classList.contains('stack-off')) {
+    const y = flowY(e.target) - innerHeight * .35;
+    if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo(0, y);
+  }
+});
 
 function intro() {
   const pre = $('#pre');
@@ -1013,8 +1091,11 @@ function setLang(l) {
   if (l === S.lang || !CONTENT[l]) return;
   const secs = $$('main section:not([hidden])');
   let cur = secs[0];
+  const st = HTML.classList.contains('stack');
+  if (st) HTML.classList.remove('stack');
   for (const s of secs) if (s.getBoundingClientRect().top <= 120) cur = s;
   const r0 = cur.getBoundingClientRect(), ratio = Math.max(0, -r0.top) / (r0.height || 1);
+  if (st) HTML.classList.add('stack');
   const id = cur.id;
   S.lang = l;
   try { localStorage.setItem('vl-lang', l); } catch (err) {}
@@ -1025,8 +1106,7 @@ function setLang(l) {
   motion();
   if (MO) ST.refresh();
   const nc = document.getElementById(id) || cur;
-  const r1 = nc.getBoundingClientRect();
-  const target = r1.top + scrollY + ratio * r1.height;
+  const target = flowY(nc) + ratio * nc.offsetHeight;
   if (lenis) lenis.scrollTo(target, { immediate: true, force: true }); else scrollTo(0, target);
   if (MO) ST.update();
   onScroll();
